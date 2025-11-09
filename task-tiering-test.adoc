@@ -23,10 +23,9 @@ image:screenshot_cloud_performance_test.png["Uno screenshot dei risultati delle 
 .Prima di iniziare
 È consigliabile eseguire questo controllo quando il cluster utilizza la CPU al di sotto del 50%.
 
-.Passaggi per un cluster che non è stato configurato per la suddivisione in livelli
+.Passaggi per un cluster che non è stato configurato per il tiering
 . Dal menu di navigazione a sinistra, seleziona *Mobilità > Cloud Tiering*.
 . Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Cloud Performance Test*.
-. Rivedi i dettagli e seleziona *Continua*.
 . Rivedi i dettagli e seleziona *Continua*.
 . Seguire le istruzioni per fornire le informazioni richieste.
 +
@@ -37,7 +36,6 @@ Le informazioni che devi fornire sono le stesse che dovresti fornire se dovessi 
 
 .Passaggi per un cluster configurato per la suddivisione in livelli
 . Dal menu di navigazione a sinistra, seleziona *Mobilità > Cloud Tiering*.
-. Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Cloud Performance Test*.
 . Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Cloud Performance Test*.
 . Selezionare un nodo dall'elenco a discesa.
 . Visualizza i risultati o ricontrolla le prestazioni.

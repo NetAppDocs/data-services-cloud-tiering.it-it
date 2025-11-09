@@ -27,7 +27,7 @@ Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle se
 Ti occorre quanto segue:
 
 [role="quick-margin-list"]
-* Un cluster ONTAP locale di origine che esegue ONTAP 9.6 o versione successiva aggiunto alla console NetApp e una connessione tramite una porta specificata dall'utente a Google Cloud Storage. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+* Un cluster ONTAP locale di origine che esegue ONTAP 9.6 o versione successiva aggiunto alla NetApp Console e una connessione tramite una porta specificata dall'utente a Google Cloud Storage. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
 * Un account di servizio che dispone del ruolo di amministratore di archiviazione predefinito e delle chiavi di accesso all'archiviazione.
 * Un agente Console installato in una VPC di Google Cloud Platform.
 * Rete per l'agente che consente una connessione HTTPS in uscita al cluster ONTAP nel tuo data center, a Google Cloud Storage e al servizio Cloud Tiering.
@@ -35,7 +35,7 @@ Ti occorre quanto segue:
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Due"]Imposta livelli
 [role="quick-margin-para"]
-Nella console NetApp , seleziona un sistema locale, seleziona *Abilita* per il servizio di suddivisione in livelli e segui le istruzioni per suddividere i dati in livelli su Google Cloud Storage.
+Nella NetApp Console, seleziona un sistema locale, seleziona *Abilita* per il servizio di suddivisione in livelli e segui le istruzioni per suddividere i dati in livelli su Google Cloud Storage.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"]Impostare la licenza
 [role="quick-margin-para"]
@@ -43,7 +43,7 @@ Al termine del periodo di prova gratuito, puoi pagare Cloud Tiering tramite un a
 
 [role="quick-margin-list"]
 * Per abbonarsi dal marketplace di Google Cloud, https://console.cloud.google.com/marketplace/details/netapp-cloudmanager/cloud-manager?supportedpurview=project&rif_reserved["vai all'offerta Marketplace"^] , seleziona *Iscriviti* e segui le istruzioni.
-* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla console NetApp"^] .
+* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla NetApp Console"^] .
 
 
 
@@ -79,7 +79,7 @@ Requisiti di rete del cluster::
 --
 * Il cluster ONTAP avvia una connessione HTTPS tramite la porta 443 a Google Cloud Storage.
 +
-ONTAP legge e scrive dati da e verso l'archiviazione di oggetti.  L'archiviazione degli oggetti non si avvia mai, risponde e basta.
+ONTAP legge e scrive dati da e verso l'archiviazione di oggetti. L'archiviazione degli oggetti non si avvia mai, risponde e basta.
 
 +
 Sebbene Google Cloud Interconnect offra prestazioni migliori e costi di trasferimento dati inferiori, non è obbligatorio tra il cluster ONTAP e Google Cloud Storage.  Ma questa è la prassi migliore consigliata.
@@ -90,7 +90,7 @@ Non è richiesta una connessione tra il cluster e il servizio Cloud Tiering.
 
 * È necessario un LIF intercluster su ciascun nodo ONTAP che ospita i volumi che si desidera suddividere in livelli.  Il LIF deve essere associato allo _IPspace_ che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti.
 +
-Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare.  Dovresti scegliere lo spazio IP a cui è associato ciascun LIF.  Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
+Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare. Dovresti scegliere lo spazio IP a cui è associato ciascun LIF. Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
 
 
 
@@ -105,9 +105,9 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup .  L'installazione funziona come
 
 === Scopri un cluster ONTAP
 
-Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere il sistema ONTAP locale alla console NetApp .
+Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere il sistema ONTAP locale alla NetApp Console .
 
-https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^].
 
 
 
@@ -142,7 +142,7 @@ https://cloud.google.com/vpc/docs/configure-private-google-access["Accesso priva
 
 === Preparare Google Cloud Storage
 
-Quando si imposta la suddivisione in livelli, è necessario fornire le chiavi di accesso all'archiviazione per un account di servizio dotato di autorizzazioni di amministratore dell'archiviazione.  Un account di servizio consente a Cloud Tiering di autenticare e accedere ai bucket di Cloud Storage utilizzati per il tiering dei dati.  Le chiavi sono necessarie affinché Google Cloud Storage sappia chi sta effettuando la richiesta.
+Quando si imposta la suddivisione in livelli, è necessario fornire le chiavi di accesso all'archiviazione per un account di servizio dotato di autorizzazioni di amministratore dell'archiviazione.  Un account di servizio consente a Cloud Tiering di autenticare e accedere ai bucket di Cloud Storage utilizzati per il tiering dei dati. Le chiavi sono necessarie affinché Google Cloud Storage sappia chi sta effettuando la richiesta.
 
 I bucket di Cloud Storage devono essere in unlink:reference-google-support.html#supported-google-cloud-regions["regione che supporta Cloud Tiering"] .
 
@@ -150,12 +150,10 @@ I bucket di Cloud Storage devono essere in unlink:reference-google-support.html#
 NOTE: Se intendi configurare Cloud Tiering per utilizzare classi di archiviazione a costi inferiori in cui i tuoi dati suddivisi in livelli verranno trasferiti dopo un certo numero di giorni, non devi selezionare alcuna regola del ciclo di vita quando configuri il bucket nel tuo account GCP.  Cloud Tiering gestisce le transizioni del ciclo di vita.
 
 .Passi
-. https://cloud.google.com/iam/docs/creating-managing-service-accounts#creating_a_service_account["Crea un account di servizio con il ruolo di amministratore di archiviazione predefinito"^] .
+. https://cloud.google.com/iam/docs/creating-managing-service-accounts#creating_a_service_account["Crea un account di servizio con il ruolo di amministratore di archiviazione predefinito"^].
 . Vai a https://console.cloud.google.com/storage/settings["Impostazioni di archiviazione GCP"^] e creare chiavi di accesso per l'account di servizio:
 +
-.. Seleziona un progetto e seleziona *Interoperabilità*.  Se non lo hai già fatto, seleziona *Abilita accesso interoperabilità*.
-.. Seleziona un progetto e seleziona *Interoperabilità*.  Se non lo hai già fatto, seleziona *Abilita accesso interoperabilità*.
-.. In *Chiavi di accesso per gli account di servizio*, seleziona *Crea una chiave per un account di servizio*, seleziona l'account di servizio appena creato e seleziona *Crea chiave*.
+.. Seleziona un progetto e seleziona *Interoperabilità*. Se non lo hai già fatto, seleziona *Abilita accesso interoperabilità*.
 .. In *Chiavi di accesso per gli account di servizio*, seleziona *Crea una chiave per un account di servizio*, seleziona l'account di servizio appena creato e seleziona *Crea chiave*.
 +
 Sarà necessario immettere le chiavi in seguito, quando si configura Cloud Tiering.
@@ -171,7 +169,7 @@ Sarà necessario immettere le chiavi in seguito, quando si configura Cloud Tieri
 Dopo aver preparato l'ambiente Google Cloud, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.
 
 .Cosa ti servirà
-* https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema on-premise aggiunto alla console NetApp"^] .
+* https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema on-premise aggiunto alla NetApp Console"^].
 * Chiavi di accesso all'archiviazione per un account di servizio che ha il ruolo di amministratore dell'archiviazione.
 
 
@@ -194,7 +192,7 @@ image:screenshot_setup_tiering_onprem.png["Uno screenshot che mostra l'opzione A
 Seleziona la classe di archiviazione Google Cloud in cui desideri trasferire i dati a livelli e il numero di giorni prima che i dati vengano assegnati a tale classe, quindi seleziona *Continua*.  Ad esempio, lo screenshot seguente mostra che i dati a livelli vengono assegnati alla classe _Nearline_ dalla classe _Standard_ dopo 30 giorni nell'archiviazione degli oggetti e quindi alla classe _Coldline_ dopo 60 giorni nell'archiviazione degli oggetti.
 
 +
-Se si sceglie *Mantieni i dati in questa classe di archiviazione*, i dati rimangono in quella classe di archiviazione. link:reference-google-support.html["Visualizza le classi di archiviazione supportate"^] .
+Se si sceglie *Mantieni i dati in questa classe di archiviazione*, i dati rimangono in quella classe di archiviazione. link:reference-google-support.html["Visualizza le classi di archiviazione supportate"^].
 
 +
 image:screenshot_tiering_lifecycle_selection_gcp.png["Uno screenshot che mostra come selezionare classi di archiviazione aggiuntive da assegnare ai dati dopo un certo numero di giorni."]
@@ -208,7 +206,7 @@ Si noti che la regola del ciclo di vita viene applicata a tutti gli oggetti nel 
 Selezionando lo spazio IP corretto si garantisce che Cloud Tiering possa impostare una connessione da ONTAP allo storage degli oggetti del provider cloud.
 
 +
-È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima".  Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
+È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima". Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
 
 
 
@@ -225,7 +223,7 @@ image:screenshot_tiering_initial_volumes.png["Uno screenshot che mostra come sel
 
 . Nella finestra di dialogo _Criterio di suddivisione in livelli_, seleziona un criterio di suddivisione in livelli, modifica facoltativamente i giorni di raffreddamento per i volumi selezionati e seleziona *Applica*.
 +
-link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"] .
+link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"].
 
 +
 image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -236,8 +234,8 @@ image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra 
 Hai configurato correttamente la suddivisione in livelli dei dati dai volumi sul cluster allo storage di oggetti di Google Cloud.
 
 .Cosa succederà ora?
-link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"] .
+link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"].
 
-È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"] .
+È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"].
 
-È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"] .
+È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"].

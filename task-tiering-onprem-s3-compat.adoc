@@ -36,7 +36,7 @@ Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle se
 Ti occorre quanto segue:
 
 [role="quick-margin-list"]
-* Un cluster ONTAP locale di origine che esegue ONTAP 9.8 o versione successiva aggiunto alla console NetApp e una connessione tramite una porta specificata dall'utente allo storage di oggetti di destinazione compatibile con S3. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+* Un cluster ONTAP locale di origine che esegue ONTAP 9.8 o versione successiva aggiunto alla NetApp Console e una connessione tramite una porta specificata dall'utente allo storage di oggetti di destinazione compatibile con S3. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
 * FQDN, chiave di accesso e chiave segreta per il server di archiviazione degli oggetti in modo che il cluster ONTAP possa accedere al bucket.
 * Un agente Console installato presso la tua sede.
 * Rete per l'agente che consente una connessione HTTPS in uscita al cluster ONTAP di origine, all'archiviazione di oggetti compatibile con S3 e al servizio Cloud Tiering.
@@ -52,7 +52,7 @@ Paga Cloud Tiering tramite un abbonamento pay-as-you-go dal tuo provider cloud, 
 
 [role="quick-margin-list"]
 * Per sottoscrivere l'offerta PAYGO dal https://aws.amazon.com/marketplace/pp/prodview-oorxakq6lq7m4?sr=0-8&ref_=beagle&applicationId=AWSMPContessa["Mercato AWS"^] , https://azuremarketplace.microsoft.com/en-us/marketplace/apps/netapp.cloud-manager?tab=Overview["Azure Marketplace"^] , O https://console.cloud.google.com/marketplace/details/netapp-cloudmanager/cloud-manager?supportedpurview=project&rif_reserved["Mercato GCP"^] , seleziona *Iscriviti* e segui le istruzioni.
-* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla console NetApp"^] . .
+* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla NetApp Console"^] . .
 
 
 
@@ -81,7 +81,7 @@ Requisiti di rete del cluster::
 --
 * Il cluster ONTAP avvia una connessione HTTPS tramite una porta specificata dall'utente verso un archivio di oggetti compatibile con S3 (la porta è configurabile durante la configurazione dei livelli).
 +
-Il sistema ONTAP di origine legge e scrive dati da e verso l'archiviazione degli oggetti.  L'archiviazione degli oggetti non si avvia mai, risponde e basta.
+Il sistema ONTAP di origine legge e scrive dati da e verso l'archiviazione degli oggetti. L'archiviazione degli oggetti non si avvia mai, risponde e basta.
 
 * È richiesta una connessione in entrata dall'agente, che deve risiedere presso la tua sede.
 +
@@ -89,7 +89,7 @@ Non è richiesta una connessione tra il cluster e il servizio Cloud Tiering.
 
 * È necessario un LIF intercluster su ciascun nodo ONTAP che ospita i volumi che si desidera suddividere in livelli.  Il LIF deve essere associato allo _IPspace_ che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti.
 +
-Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare.  Dovresti scegliere lo spazio IP a cui è associato ciascun LIF.  Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
+Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare. Dovresti scegliere lo spazio IP a cui è associato ciascun LIF. Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
 
 
 
@@ -106,7 +106,7 @@ TIP: Cloud Tiering supporta sia i volumi FlexVol che FlexGroup .
 
 Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere il sistema ONTAP locale alla Console.
 
-https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^].
 
 
 
@@ -165,7 +165,7 @@ Assicurarsi che l'agente disponga delle connessioni di rete richieste.
 Dopo aver preparato l'ambiente, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.
 
 .Cosa ti servirà
-* https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema on-premise aggiunto alla console NetApp"^] .
+* https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema on-premise aggiunto alla NetApp Console"^].
 * Il nome di dominio completo (FQDN) del server di archiviazione oggetti compatibile con S3 e la porta che verrà utilizzata per le comunicazioni HTTPS.
 * Una chiave di accesso e una chiave segreta che dispongono delle autorizzazioni S3 richieste.
 
@@ -178,19 +178,16 @@ image:screenshot_setup_tiering_onprem.png["Uno screenshot che mostra l'opzione T
 
 . *Definisci nome archivio oggetti*: inserisci un nome per questo archivio oggetti.  Deve essere univoco rispetto a qualsiasi altro archivio di oggetti che potresti utilizzare con gli aggregati su questo cluster.
 . *Seleziona fornitore*: seleziona *Compatibile con S3* e seleziona *Continua*.
-. *Seleziona fornitore*: seleziona *Compatibile con S3* e seleziona *Continua*.
 . Completare i passaggi nelle pagine *Crea archiviazione oggetti*:
 +
 .. *Server*: immettere il nome di dominio completo (FQDN) del server di archiviazione oggetti compatibile con S3, la porta che ONTAP deve utilizzare per la comunicazione HTTPS con il server, nonché la chiave di accesso e la chiave segreta per un account che dispone delle autorizzazioni S3 richieste.
 .. *Bucket*: aggiungi un nuovo bucket o selezionane uno esistente e seleziona *Continua*.
-.. *Bucket*: aggiungi un nuovo bucket o selezionane uno esistente e seleziona *Continua*.
-.. *Rete cluster*: selezionare lo spazio IP che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti e selezionare *Continua*.
 .. *Rete cluster*: selezionare lo spazio IP che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti e selezionare *Continua*.
 +
 Selezionando lo spazio IP corretto si garantisce che Cloud Tiering possa impostare una connessione da ONTAP al tuo storage di oggetti compatibile con S3.
 
 +
-È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima".  Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
+È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima". Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
 
 
 
@@ -207,7 +204,7 @@ image:screenshot_tiering_initial_volumes.png["Uno screenshot che mostra come sel
 
 . Nella finestra di dialogo _Criterio di suddivisione in livelli_, seleziona un criterio di suddivisione in livelli, modifica facoltativamente i giorni di raffreddamento per i volumi selezionati e seleziona *Applica*.
 +
-link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"] .
+link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"].
 
 +
 image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -215,8 +212,8 @@ image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra 
 
 
 .Cosa succederà ora?
-link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"] .
+link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"].
 
-È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"] .
+È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"].
 
-È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"] .
+È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"].

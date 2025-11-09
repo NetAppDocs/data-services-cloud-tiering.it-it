@@ -22,19 +22,19 @@ Originariamente supportato sui sistemi AFF, FAS e ONTAP Select con aggregati int
 
 È possibile configurare la suddivisione in livelli per cluster a nodo singolo, cluster configurati HA, cluster in configurazioni Tiering Mirror e configurazioni MetroCluster utilizzando FabricPool Mirror.  Le licenze Cloud Tiering sono condivise tra tutti i cluster.
 
-https://bluexp.netapp.com/cloud-tiering-service-tco["Utilizza il calcolatore TCO di Cloud Tiering per vedere quanti soldi puoi risparmiare"^] .
+https://bluexp.netapp.com/cloud-tiering-service-tco["Utilizza il calcolatore TCO di Cloud Tiering per scoprire quanto puoi risparmiare"^].
 
 
 
-== Console NetApp
+== NetApp Console
 
-È possibile accedere a NetApp Cloud Tiering tramite la console NetApp .
+È possibile accedere a NetApp Cloud Tiering tramite la NetApp Console.
 
 NetApp Console offre una gestione centralizzata dei servizi di archiviazione e dati NetApp in ambienti on-premise e cloud su scala aziendale. La console è necessaria per accedere e utilizzare i servizi dati NetApp . In quanto interfaccia di gestione, consente di gestire numerose risorse di archiviazione da un'unica interfaccia. Gli amministratori della console possono controllare l'accesso allo storage e ai servizi per tutti i sistemi all'interno dell'azienda.
 
 Per iniziare a utilizzare NetApp Console non è necessaria una licenza o un abbonamento e i costi saranno addebitati solo quando sarà necessario distribuire gli agenti della console nel cloud per garantire la connettività ai sistemi di storage o ai servizi dati NetApp . Tuttavia, alcuni servizi dati NetApp accessibili dalla Console sono concessi in licenza o basati su abbonamento.
 
-Scopri di più su https://docs.netapp.com/us-en/bluexp-setup-admin/concept-overview.html["Console NetApp"] .
+Scopri di più su https://docs.netapp.com/us-en/bluexp-setup-admin/concept-overview.html["NetApp Console"] .
 
 
 
@@ -55,7 +55,7 @@ Cloud Tiering offre automazione, monitoraggio, report e un'interfaccia di gestio
 Per maggiori dettagli sul valore offerto da Cloud Tiering, https://bluexp.netapp.com/cloud-tiering["consulta la pagina Cloud Tiering sul sito Web NetApp Console"^] .
 
 
-TIP: I sistemi Cloud Volumes ONTAP sono di sola lettura da Cloud Tiering. https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-tiering.html["È possibile impostare la suddivisione in livelli per i sistemi Cloud Volumes ONTAP nella console NetApp ."^] .
+TIP: I sistemi Cloud Volumes ONTAP sono di sola lettura da Cloud Tiering. https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-tiering.html["È possibile impostare la suddivisione in livelli per i sistemi Cloud Volumes ONTAP nella NetApp Console."^] .
 
 
 
@@ -99,7 +99,7 @@ Puoi pagare Cloud Tiering tramite un abbonamento pay-as-you-go, un abbonamento a
 
 Non ci sono costi per il livellamento dei dati su StorageGRID.  Non è richiesta né una licenza BYOL né la registrazione PAYGO.
 
-https://bluexp.netapp.com/pricing#tiering["Visualizza i dettagli dei prezzi"^] .
+https://bluexp.netapp.com/pricing#tiering["Visualizza i dettagli dei prezzi"^].
 
 Poiché Cloud Tiering preserva l'efficienza di archiviazione del volume di origine, si pagano al provider cloud i costi di archiviazione degli oggetti per i dati suddivisi in livelli dopo l'efficienza ONTAP (per la quantità minore di dati dopo l'applicazione della deduplicazione e della compressione).
 
@@ -115,7 +115,7 @@ Se il periodo di prova gratuito termina e non hai sottoscritto un abbonamento o 
 
 === Abbonamento a consumo
 
-Cloud Tiering offre licenze basate sul consumo secondo un modello di pagamento a consumo.  Dopo aver sottoscritto l'abbonamento tramite il marketplace del tuo provider cloud, pagherai per GB i dati suddivisi in livelli, senza alcun pagamento anticipato.  La fatturazione avviene tramite la bolletta mensile del tuo provider cloud.
+Cloud Tiering offre licenze basate sul consumo secondo un modello di pagamento a consumo.  Dopo aver sottoscritto l'abbonamento tramite il marketplace del tuo provider cloud, pagherai per GB i dati suddivisi in livelli, senza alcun pagamento anticipato. La fatturazione avviene tramite la bolletta mensile del tuo provider cloud.
 
 Dovresti abbonarti anche se hai una prova gratuita o se porti la tua licenza (BYOL):
 
@@ -131,7 +131,7 @@ Ad esempio, se si dispone di una licenza da 10 TB, tutta la capacità oltre i 10
 
 Non ti verrà addebitato alcun costo sul tuo abbonamento a consumo durante il periodo di prova gratuito o se non hai superato la tua licenza Cloud Tiering BYOL.
 
-link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-paygo-subscription["Scopri come impostare un abbonamento a consumo"] .
+link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-paygo-subscription["Scopri come impostare un abbonamento a consumo"].
 
 
 
@@ -147,12 +147,12 @@ Al momento, i contratti annuali non sono supportati quando si passa a Google Clo
 
 Porta la tua licenza acquistando una licenza *Cloud Tiering* da NetApp (in precedenza nota come licenza "Cloud Tiering").  È possibile acquistare licenze della durata di 1, 2 o 3 anni e specificare qualsiasi quantità di capacità di suddivisione in livelli (a partire da un minimo di 10 TiB).  La licenza BYOL Cloud Tiering è una licenza _floating_ che puoi utilizzare su più cluster ONTAP locali.  La capacità totale di suddivisione in livelli definita nella licenza Cloud Tiering può essere utilizzata da tutti i cluster locali.
 
-Dopo aver acquistato una licenza Cloud Tiering, dovrai aggiungerla alla NetApp Console. link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-byol-license["Scopri come utilizzare una licenza BYOL Cloud Tiering"] .
+Dopo aver acquistato una licenza Cloud Tiering, dovrai aggiungerla alla NetApp Console. link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-byol-license["Scopri come utilizzare una licenza BYOL Cloud Tiering"].
 
 Come accennato in precedenza, ti consigliamo di impostare un abbonamento a consumo, anche se hai acquistato una licenza BYOL.
 
 
-NOTE: A partire da agosto 2021, la vecchia licenza * FabricPool* è stata sostituita dalla licenza *Cloud Tiering*. link:task-licensing-cloud-tiering.html#bluexp-tiering-byol-licensing-starting-in-2021["Scopri di più su come la licenza Cloud Tiering è diversa dalla licenza FabricPool"] .
+NOTE: A partire da agosto 2021, la vecchia licenza * FabricPool* è stata sostituita dalla licenza *Cloud Tiering*. link:task-licensing-cloud-tiering.html#bluexp-tiering-byol-licensing-starting-in-2021["Scopri di più su come la licenza Cloud Tiering è diversa dalla licenza FabricPool"].
 
 
 
@@ -166,7 +166,7 @@ image:diagram_cloud_tiering.png["Un'immagine dell'architettura che mostra il ser
 
 A livello generale, il Cloud Tiering funziona in questo modo:
 
-. Puoi scoprire il tuo cluster on-premise dalla console NetApp .
+. Puoi scoprire il tuo cluster on-premise dalla NetApp Console.
 . Per impostare la suddivisione in livelli, è necessario fornire dettagli sull'archiviazione degli oggetti, tra cui il bucket/contenitore, una classe di archiviazione o un livello di accesso e le regole del ciclo di vita per i dati suddivisi in livelli.
 . La console configura ONTAP per utilizzare il provider di archiviazione oggetti e rileva la quantità di dati attivi e inattivi sul cluster.
 . È possibile scegliere i volumi da suddividere in livelli e la politica di suddivisione in livelli da applicare a tali volumi.
@@ -216,10 +216,10 @@ NOTE: I dati rielaborati vengono riscritti nel livello di prestazioni solo se c'
 
 
 --
-Tutti i dati utente (Tutti):: Tutti i dati (esclusi i metadati) vengono immediatamente contrassegnati come cold e trasferiti nell'archiviazione degli oggetti il prima possibile.  Non è necessario attendere 48 ore affinché i nuovi blocchi di un volume si raffreddino.  I blocchi presenti nel volume prima dell'impostazione del criterio All richiedono 48 ore per raffreddarsi.
+Tutti i dati utente (Tutti):: Tutti i dati (esclusi i metadati) vengono immediatamente contrassegnati come cold e trasferiti nell'archiviazione degli oggetti il prima possibile. Non è necessario attendere 48 ore affinché i nuovi blocchi di un volume si raffreddino. I blocchi presenti nel volume prima dell'impostazione del criterio All richiedono 48 ore per raffreddarsi.
 +
 --
-Se letti, i blocchi di dati freddi sul livello cloud restano freddi e non vengono riscritti sul livello delle prestazioni.  Questa policy è disponibile a partire da ONTAP 9.6.
+Se letti, i blocchi di dati freddi sul livello cloud restano freddi e non vengono riscritti sul livello delle prestazioni. Questa policy è disponibile a partire da ONTAP 9.6.
 
 Prima di scegliere questa politica di suddivisione in livelli, tieni presente quanto segue:
 

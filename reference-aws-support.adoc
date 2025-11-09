@@ -32,7 +32,7 @@ Se non si sceglie un'altra classe di archiviazione, i dati rimangono nella class
 
 Quando si configura una regola del ciclo di vita di Cloud Tiering, non è necessario configurare alcuna regola del ciclo di vita quando si imposta il bucket nel proprio account AWS.
 
-https://aws.amazon.com/s3/storage-classes/["Scopri di più sulle classi di archiviazione S3"^] .
+https://aws.amazon.com/s3/storage-classes/["Scopri di più sulle classi di archiviazione S3"^].
 
 
 

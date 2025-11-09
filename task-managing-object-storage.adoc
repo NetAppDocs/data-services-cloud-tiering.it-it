@@ -24,7 +24,6 @@ Dopo aver configurato i cluster ONTAP locali per suddividere i dati in livelli i
 
 .Passi
 . Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Informazioni sull'archivio oggetti*.
-. Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Informazioni sull'archivio oggetti*.
 . Esaminare i dettagli sugli archivi di oggetti.
 +
 Questo esempio mostra un archivio di oggetti Amazon S3 e Azure Blob collegati a diversi aggregati su un cluster.
@@ -42,8 +41,6 @@ image:screenshot_tiering_object_store_view.png["Uno screenshot che mostra le inf
 
 .Passi
 . Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Informazioni sull'archivio oggetti*.
-. Dalla pagina *Cluster*, seleziona l'icona del menu per un cluster e seleziona *Informazioni sull'archivio oggetti*.
-. Dalla pagina Informazioni sull'archivio oggetti, seleziona *Crea nuovo archivio oggetti*.
 . Dalla pagina Informazioni sull'archivio oggetti, seleziona *Crea nuovo archivio oggetti*.
 +
 image:screenshot_tiering_object_store_create_button.png["Uno screenshot che mostra il pulsante Crea nuovo archivio oggetti per creare un nuovo archivio oggetti."]
@@ -64,7 +61,7 @@ Il prefisso _fabric-pool_ è obbligatorio perché il criterio IAM per l'agente C
 Selezionare la classe di archiviazione S3 in cui si desidera trasferire i dati a livelli e il numero di giorni prima che i dati vengano assegnati a tale classe, quindi selezionare *Continua*.  Ad esempio, lo screenshot seguente mostra che i dati a livelli vengono assegnati alla classe _Standard-IA_ dalla classe _Standard_ dopo 45 giorni nell'archiviazione degli oggetti.
 
 +
-Se si sceglie *Mantieni i dati in questa classe di archiviazione*, i dati rimangono nella classe di archiviazione _Standard_ e non vengono applicate regole. link:reference-aws-support.html["Visualizza le classi di archiviazione supportate"^] .
+Se si sceglie *Mantieni i dati in questa classe di archiviazione*, i dati rimangono nella classe di archiviazione _Standard_ e non vengono applicate regole. link:reference-aws-support.html["Visualizza le classi di archiviazione supportate"^].
 
 +
 image:screenshot_tiering_lifecycle_selection_aws.png["Uno screenshot che mostra come selezionare un'altra classe di archiviazione assegnata ai dati dopo un certo numero di giorni."]
@@ -94,7 +91,7 @@ Ora puoi collegare l'archivio oggetti a un aggregato nel tuo cluster.
 
 È possibile collegare un secondo archivio oggetti a un aggregato per creare un mirror FabricPool per suddividere in livelli sincroni i dati in due archivi oggetti.  È necessario che un archivio oggetti sia già collegato all'aggregato. https://docs.netapp.com/us-en/ontap/fabricpool/create-mirror-task.html["Scopri di più sugli specchi FabricPool"^] .
 
-Quando si utilizza una configurazione MetroCluster , è consigliabile utilizzare archivi di oggetti nel cloud pubblico che si trovano in zone di disponibilità diverse. https://docs.netapp.com/us-en/ontap/fabricpool/setup-object-stores-mcc-task.html["Per saperne di più sui requisiti di MetroCluster , consulta la documentazione ONTAP"^] .  All'interno di un MetroCluster, non è consigliabile utilizzare aggregati non speculari, poiché ciò causerebbe un messaggio di errore.
+Quando si utilizza una configurazione MetroCluster , è consigliabile utilizzare archivi di oggetti nel cloud pubblico che si trovano in zone di disponibilità diverse. https://docs.netapp.com/us-en/ontap/fabricpool/setup-object-stores-mcc-task.html["Per saperne di più sui requisiti MetroCluster, consulta la documentazione ONTAP"^] .  All'interno di un MetroCluster, non è consigliabile utilizzare aggregati non speculari, poiché ciò causerebbe un messaggio di errore.
 
 Quando si utilizza StorageGRID come archivio oggetti in una configurazione MetroCluster , entrambi i sistemi ONTAP possono eseguire il tiering FabricPool su un singolo sistema StorageGRID .  Ogni sistema ONTAP deve suddividere i dati in diversi bucket.
 

@@ -31,7 +31,7 @@ Se non si sceglie un'altra classe di archiviazione, i dati rimangono nella class
 
 Quando configuri una regola del ciclo di vita di Cloud Tiering, non devi configurare alcuna regola del ciclo di vita quando imposti il bucket nel tuo account Google.
 
-https://cloud.google.com/storage/docs/storage-classes["Scopri di più sui corsi di Google Cloud Storage"^] .
+https://cloud.google.com/storage/docs/storage-classes["Scopri di più sui corsi di Google Cloud Storage"^].
 
 
 

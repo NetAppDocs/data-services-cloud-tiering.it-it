@@ -69,9 +69,8 @@ image:screenshot_tiering_tier_volumes.png["Uno screenshot che mostra come selezi
 
 
 . Nella finestra di dialogo _Criterio di suddivisione in livelli_, seleziona un criterio di suddivisione in livelli, modifica facoltativamente i giorni di raffreddamento per i volumi selezionati e seleziona *Applica*.
-. Nella finestra di dialogo _Criterio di suddivisione in livelli_, seleziona un criterio di suddivisione in livelli, modifica facoltativamente i giorni di raffreddamento per i volumi selezionati e seleziona *Applica*.
 +
-link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"] .
+link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"].
 
 +
 image:screenshot_tiering_policy_settings.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -90,11 +89,9 @@ La modifica della politica di suddivisione in livelli per un volume modifica il 
 .Passi
 . Dal menu di navigazione a sinistra, seleziona *Mobilità > CloudTiering*.
 . Dalla pagina *Cluster*, seleziona *Volumi a livelli* per il cluster.
-. Dalla pagina *Cluster*, seleziona *Volumi a livelli* per il cluster.
-. Fare clic sulla riga di un volume, selezionare un criterio di suddivisione in livelli, modificare facoltativamente i giorni di raffreddamento e selezionare *Applica*.
 . Fare clic sulla riga di un volume, selezionare un criterio di suddivisione in livelli, modificare facoltativamente i giorni di raffreddamento e selezionare *Applica*.
 +
-link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"] .
+link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"].
 
 +
 image:screenshot_tiering_policy_settings.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -115,11 +112,9 @@ Quando si attiva Cloud Tiering per un cluster, per impostazione predefinita ONTA
 
 . Dal menu di navigazione a sinistra, seleziona *Mobilità > Livelli*.
 . Dalla pagina *Cluster*, seleziona l'icona del menuimage:icon-action.png["Icona Azioni"] per un cluster e seleziona *Velocità di trasferimento massima*.
-. Dalla pagina *Cluster*, seleziona l'icona del menuimage:icon-action.png["Icona Azioni"] per un cluster e seleziona *Velocità di trasferimento massima*.
 +
 image:screenshot_tiering_transfer_rate_button.png["Uno screenshot della selezione del pulsante Velocità di trasferimento massima dalla pagina Cluster."]
 
-. Nella pagina _Velocità di trasferimento massima_, seleziona il pulsante di opzione *Limitata* e inserisci la larghezza di banda massima che può essere utilizzata, oppure seleziona *Illimitata* per indicare che non ci sono limiti.  Quindi seleziona *Applica*.
 . Nella pagina _Velocità di trasferimento massima_, seleziona il pulsante di opzione *Limitata* e inserisci la larghezza di banda massima che può essere utilizzata, oppure seleziona *Illimitata* per indicare che non ci sono limiti.  Quindi seleziona *Applica*.
 +
 image:screenshot_tiering_transfer_rate.png["Uno screenshot della finestra di dialogo Velocità di trasferimento massima per un cluster."]
@@ -132,7 +127,7 @@ Questa impostazione non influisce sulla larghezza di banda assegnata ad altri cl
 
 == Scarica un report di tiering per i tuoi volumi
 
-Scarica un report della pagina Tier Volumi per poter esaminare lo stato di suddivisione in livelli di tutti i volumi nei cluster che stai gestendo.  Basta selezionare ilimage:button_download.png["Scaricamento"] pulsante.  Cloud Tiering genera un file .CSV che puoi esaminare e inviare ad altri gruppi in base alle tue esigenze.  Il file .CSV include fino a 10.000 righe di dati.
+Scarica un report della pagina Tier Volumi per poter esaminare lo stato di suddivisione in livelli di tutti i volumi nei cluster che stai gestendo.  Basta selezionare ilimage:button_download.png["Scaricamento"] pulsante.  Cloud Tiering genera un file .CSV che puoi esaminare e inviare ad altri gruppi in base alle tue esigenze. Il file .CSV include fino a 10.000 righe di dati.
 
 image:screenshot_tiering_report_download.png["Uno screenshot che mostra come generare un file CSV che elenca lo stato di suddivisione in livelli di tutti i volumi."]
 
@@ -164,8 +159,6 @@ Assicurarsi che il livello di prestazioni disponga di spazio sufficiente per i d
 
 . Dal menu di navigazione a sinistra, seleziona *Mobilità > Cloud Tiering*.
 . Dalla pagina *Cluster*, seleziona *Volumi a livelli* per il cluster.
-. Dalla pagina *Cluster*, seleziona *Volumi a livelli* per il cluster.
-. Fare clic suimage:screenshot_edit_icon.gif["icona di modifica che appare alla fine di ogni riga nella tabella per i volumi di suddivisione in livelli"] icona per il volume, scegli l'opzione di recupero che desideri utilizzare e seleziona *Applica*.
 . Fare clic suimage:screenshot_edit_icon.gif["icona di modifica che appare alla fine di ogni riga nella tabella per i volumi di suddivisione in livelli"] icona per il volume, scegli l'opzione di recupero che desideri utilizzare e seleziona *Applica*.
 +
 image:screenshot_tiering_policy_settings_with_retrieve.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -179,7 +172,7 @@ La politica di suddivisione in livelli viene modificata e i dati suddivisi in li
 
 == Gestire le impostazioni di tiering sugli aggregati
 
-Ogni aggregato nei sistemi ONTAP locali dispone di due impostazioni che è possibile modificare: la soglia di riempimento dei livelli e l'abilitazione o meno della segnalazione dei dati inattivi.  Ogni aggregato nei sistemi ONTAP locali dispone di due impostazioni che è possibile modificare: la soglia di riempimento dei livelli e l'abilitazione o meno della segnalazione dei dati inattivi.
+Ogni aggregato nei sistemi ONTAP locali dispone di due impostazioni che è possibile modificare: la soglia di riempimento dei livelli e l'abilitazione o meno della segnalazione dei dati inattivi.
 
 Soglia di pienezza a livelli:: Impostando la soglia su un numero inferiore si riduce la quantità di dati che devono essere archiviati nel livello di prestazioni prima che venga eseguita la suddivisione in livelli.  Ciò potrebbe essere utile per aggregati di grandi dimensioni che contengono pochi dati attivi.
 +
@@ -198,11 +191,9 @@ TIP: È meglio mantenere abilitato IDR perché aiuta a identificare i dati inatt
 
 .Passi
 . Dalla pagina *Cluster*, seleziona *Configurazione avanzata* per il cluster selezionato.
-. Dalla pagina *Cluster*, seleziona *Configurazione avanzata* per il cluster selezionato.
 +
 image:screenshot_tiering_advanced_setup_button.png["Uno screenshot che mostra il pulsante Configurazione avanzata per un cluster."]
 
-. Dalla pagina Configurazione avanzata, seleziona l'icona del menu per l'aggregato e seleziona *Modifica aggregato*.
 . Dalla pagina Configurazione avanzata, seleziona l'icona del menu per l'aggregato e seleziona *Modifica aggregato*.
 +
 image:screenshot_tiering_modify_aggr.png["Uno screenshot che mostra l'opzione Modifica aggregato per un aggregato."]
@@ -218,7 +209,7 @@ image:screenshot_tiering_modify_aggregate.png["Uno screenshot che mostra un curs
 
 == Correggere la salute operativa
 
-In caso di errori, Cloud Tiering visualizza lo stato di integrità operativa "Non riuscito" nella Cluster Dashboard.  Lo stato di integrità riflette lo stato del sistema ONTAP e della console NetApp .
+In caso di errori, Cloud Tiering visualizza lo stato di integrità operativa "Non riuscito" nella Cluster Dashboard.  Lo stato di integrità riflette lo stato del sistema ONTAP e della NetApp Console.
 
 .Passi
 . Identificare tutti i cluster il cui stato operativo è "Non riuscito".
@@ -242,7 +233,6 @@ Tieni presente che nella pagina della dashboard Tiering _On-Prem_ vengono visual
 .Passi
 . Da Cloud Tiering, seleziona la scheda *Cluster*.
 . Per visualizzare eventuali cluster non scoperti, seleziona *Mostra cluster non scoperti*.
-. Per visualizzare eventuali cluster non scoperti, seleziona *Mostra cluster non scoperti*.
 +
 image:screenshot_tiering_show_undiscovered_cluster.png["Uno screenshot che mostra il pulsante Mostra cluster non scoperti nella dashboard di suddivisione in livelli."]
 
@@ -256,7 +246,6 @@ Se le credenziali NSS non vengono salvate, ti verrà chiesto di aggiungerle prim
 image:screenshot_tiering_discover_cluster.png["Uno screenshot che mostra come individuare un cluster esistente da aggiungere alla Console e alla Dashboard di suddivisione in livelli."]
 
 . Fare clic su *Scopri cluster* per il cluster che si desidera gestire tramite la Console e implementare la suddivisione in livelli dei dati.
-. Nella pagina _Dettagli cluster_, immettere la password per l'account utente amministratore e selezionare *Scopri*.
 . Nella pagina _Dettagli cluster_, immettere la password per l'account utente amministratore e selezionare *Scopri*.
 +
 Tieni presente che l'indirizzo IP di gestione del cluster viene popolato in base alle informazioni del tuo account NSS.
@@ -284,5 +273,5 @@ image:screenshot_tiering_search for_cluster.png["Uno screenshot che mostra come 
 +
 Cloud Tiering visualizza il nome dell'agente se riesce a trovare il cluster.
 
-. https://docs.netapp.com/us-en/bluexp-setup-admin/task-manage-multiple-connectors.html#switch-between-connectors["Passa all'agente e configura la suddivisione in livelli per il cluster"^] .
+. https://docs.netapp.com/us-en/bluexp-setup-admin/task-manage-multiple-connectors.html#switch-between-connectors["Passa all'agente e configura la suddivisione in livelli per il cluster"^].
 

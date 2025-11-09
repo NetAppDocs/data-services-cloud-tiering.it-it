@@ -26,7 +26,7 @@ Se non si sceglie il livello di accesso _Cool_, i dati rimangono nel livello di 
 
 Quando si configura una regola del ciclo di vita di Cloud Tiering, non è necessario configurare alcuna regola del ciclo di vita durante la configurazione del contenitore nel proprio account Azure.
 
-https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview["Scopri di più sui livelli di accesso di Azure Blob"^] .
+https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview["Scopri di più sui livelli di accesso di Azure Blob"^].
 
 
 

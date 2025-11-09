@@ -14,7 +14,7 @@ summary: Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattiv
 
 
 [role="lead"]
-Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​​livelli di archiviazione BLOB di Azure.  Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​​livelli di archiviazione BLOB di Azure.
+Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​​livelli di archiviazione BLOB di Azure.
 
 
 
@@ -27,14 +27,14 @@ Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle se
 Ti occorre quanto segue:
 
 [role="quick-margin-list"]
-* Un cluster ONTAP locale di origine che esegue ONTAP 9.4 o versione successiva aggiunto alla console NetApp e una connessione HTTPS all'archiviazione BLOB di Azure. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+* Un cluster ONTAP locale di origine che esegue ONTAP 9.4 o versione successiva aggiunto alla NetApp Console e una connessione HTTPS all'archiviazione BLOB di Azure. https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
 * Un agente Console installato in una rete virtuale di Azure o in sede.
 * Rete per un agente che consente una connessione HTTPS in uscita al cluster ONTAP nel data center, all'archiviazione di Azure e al servizio Cloud Tiering.
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Due"]Imposta livelli
 [role="quick-margin-para"]
-Nella console NetApp , seleziona un sistema ONTAP locale, seleziona *Abilita* per il servizio di suddivisione in livelli e segui le istruzioni per suddividere i dati in livelli nell'archiviazione BLOB di Azure.
+Nella NetApp Console, seleziona un sistema ONTAP locale, seleziona *Abilita* per il servizio di suddivisione in livelli e segui le istruzioni per suddividere i dati in livelli nell'archiviazione BLOB di Azure.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"]Impostare la licenza
 [role="quick-margin-para"]
@@ -42,7 +42,7 @@ Al termine del periodo di prova gratuito, puoi pagare Cloud Tiering tramite un a
 
 [role="quick-margin-list"]
 * Per abbonarsi da Azure Marketplace, https://azuremarketplace.microsoft.com/en-us/marketplace/apps/netapp.cloud-manager?tab=Overview["vai all'offerta Marketplace"^] , seleziona *Iscriviti* e segui le istruzioni.
-* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla console NetApp"] .
+* Per pagare utilizzando una licenza Cloud Tiering BYOL, mailto:ng-cloud-tiering@netapp.com?subject=Licensing[contattaci se devi acquistarne una], quindilink:https://docs.netapp.com/us-en/bluexp-digital-wallet/task-manage-data-services-licenses.html["aggiungilo alla NetApp Console"] .
 
 
 
@@ -78,7 +78,7 @@ Requisiti di rete del cluster::
 --
 * Il cluster ONTAP avvia una connessione HTTPS tramite la porta 443 all'archiviazione BLOB di Azure.
 +
-ONTAP legge e scrive dati da e verso l'archiviazione di oggetti.  L'archiviazione degli oggetti non si avvia mai, risponde e basta.
+ONTAP legge e scrive dati da e verso l'archiviazione di oggetti. L'archiviazione degli oggetti non si avvia mai, risponde e basta.
 
 +
 Sebbene ExpressRoute offra prestazioni migliori e costi di trasferimento dati inferiori, non è obbligatorio tra il cluster ONTAP e l'archiviazione BLOB di Azure.  Ma questa è la prassi migliore consigliata.
@@ -89,7 +89,7 @@ Non è richiesta una connessione tra il cluster e il servizio Cloud Tiering.
 
 * È necessario un LIF intercluster su ciascun nodo ONTAP che ospita i volumi che si desidera suddividere in livelli.  Il LIF deve essere associato allo _IPspace_ che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti.
 +
-Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare.  Dovresti scegliere lo spazio IP a cui è associato ciascun LIF.  Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
+Quando si imposta il tiering dei dati, Cloud Tiering richiede lo spazio IP da utilizzare. Dovresti scegliere lo spazio IP a cui è associato ciascun LIF. Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.  Scopri di più su https://docs.netapp.com/us-en/ontap/networking/create_a_lif.html["LIF"^] E https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Spazi IP"^] .
 
 
 
@@ -104,9 +104,9 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup , a partire da ONTAP 9.5.  L'ins
 
 === Scopri un cluster ONTAP
 
-Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere un sistema ONTAP locale alla console NetApp .
+Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere un sistema ONTAP locale alla NetApp Console .
 
-https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^] .
+https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Scopri come scoprire un cluster"^].
 
 
 
@@ -131,7 +131,7 @@ Se hai creato l'agente utilizzando una versione precedente, dovrai modificare l'
 
 === Preparare la rete per l'agente della console
 
-Assicurarsi che l'agente della console disponga delle connessioni di rete richieste.  L'agente può essere installato in locale o in Azure.
+Assicurarsi che l'agente della console disponga delle connessioni di rete richieste. L'agente può essere installato in locale o in Azure.
 
 .Passi
 . Assicurarsi che la rete in cui è installato l'agente consenta le seguenti connessioni:
@@ -161,12 +161,12 @@ NOTE: Se si prevede di configurare Cloud Tiering per utilizzare un livello di ac
 
 
 
-== Suddividi i dati inattivi dal tuo primo cluster nell'archiviazione BLOB di Azure
+== Suddividi i dati inattivi dal tuo primo cluster all'archiviazione BLOB di Azure
 
 Dopo aver preparato l'ambiente Azure, inizia a suddividere in livelli i dati inattivi dal primo cluster.
 
 .Cosa ti servirà
-https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema ONTAP on-premise per la console NetApp"^] .
+https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["Un sistema ONTAP on-premise per la NetApp Console"^].
 
 .Passi
 . Selezionare il sistema ONTAP locale.
@@ -179,15 +179,12 @@ image:screenshot_setup_tiering_onprem.png["Uno screenshot che mostra l'opzione A
 
 . *Definisci nome archivio oggetti*: inserisci un nome per questo archivio oggetti.  Deve essere univoco rispetto a qualsiasi altro archivio di oggetti che potresti utilizzare con gli aggregati su questo cluster.
 . *Seleziona provider*: seleziona *Microsoft Azure* e seleziona *Continua*.
-. *Seleziona provider*: seleziona *Microsoft Azure* e seleziona *Continua*.
 . Completare i passaggi nelle pagine *Crea archiviazione oggetti*:
 +
-.. *Gruppo di risorse*: seleziona un gruppo di risorse in cui è gestito un contenitore esistente o in cui desideri creare un nuovo contenitore per i dati a livelli e seleziona *Continua*.
 .. *Gruppo di risorse*: seleziona un gruppo di risorse in cui è gestito un contenitore esistente o in cui desideri creare un nuovo contenitore per i dati a livelli e seleziona *Continua*.
 +
 Quando si utilizza un agente locale, è necessario immettere la sottoscrizione di Azure che fornisce l'accesso al gruppo di risorse.
 
-.. *Contenitore di Azure*: selezionare il pulsante di opzione per aggiungere un nuovo contenitore BLOB a un account di archiviazione o per utilizzare un contenitore esistente.  Quindi seleziona l'account di archiviazione e scegli il contenitore esistente oppure inserisci il nome del nuovo contenitore.  Quindi seleziona *Continua*.
 .. *Contenitore di Azure*: selezionare il pulsante di opzione per aggiungere un nuovo contenitore BLOB a un account di archiviazione o per utilizzare un contenitore esistente.  Quindi seleziona l'account di archiviazione e scegli il contenitore esistente oppure inserisci il nome del nuovo contenitore.  Quindi seleziona *Continua*.
 +
 Gli account di archiviazione e i contenitori visualizzati in questo passaggio appartengono al gruppo di risorse selezionato nel passaggio precedente.
@@ -197,7 +194,7 @@ Gli account di archiviazione e i contenitori visualizzati in questo passaggio ap
 Selezionare il livello di accesso a cui si desidera trasferire i dati suddivisi in livelli e il numero di giorni prima che i dati vengano assegnati a tale livello, quindi selezionare *Continua*.  Ad esempio, lo screenshot qui sotto mostra che i dati a livelli vengono assegnati alla classe _Cool_ dalla classe _Hot_ dopo 45 giorni nell'archiviazione degli oggetti.
 
 +
-Se si sceglie *Mantieni i dati in questo livello di accesso*, i dati rimangono nel livello di accesso _Hot_ e non vengono applicate regole. link:reference-azure-support.html["Visualizza i livelli di accesso supportati"^] .
+Se si sceglie *Mantieni i dati in questo livello di accesso*, i dati rimangono nel livello di accesso _Hot_ e non vengono applicate regole. link:reference-azure-support.html["Visualizza i livelli di accesso supportati"^].
 
 +
 image:screenshot_tiering_lifecycle_selection_azure.png["Uno screenshot che mostra come selezionare un altro livello di accesso che verrà assegnato ai tuoi dati dopo un certo numero di giorni."]
@@ -210,7 +207,7 @@ Si noti che la regola del ciclo di vita viene applicata a tutti i contenitori BL
 Selezionando lo spazio IP corretto si garantisce che Cloud Tiering possa impostare una connessione da ONTAP allo storage degli oggetti del provider cloud.
 
 +
-È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima".  Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
+È anche possibile impostare la larghezza di banda di rete disponibile per caricare dati inattivi nell'archiviazione degli oggetti definendo la "Velocità di trasferimento massima". Selezionare il pulsante di opzione *Limitato* e immettere la larghezza di banda massima utilizzabile, oppure selezionare *Illimitato* per indicare che non vi è alcun limite.
 
 
 
@@ -226,7 +223,7 @@ image:screenshot_tiering_initial_volumes.png["Uno screenshot che mostra come sel
 
 . Nella finestra di dialogo _Criterio di suddivisione in livelli_, seleziona un criterio di suddivisione in livelli, modifica facoltativamente i giorni di raffreddamento per i volumi selezionati e seleziona *Applica*.
 +
-link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"] .
+link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle politiche di suddivisione in livelli di volume e sui giorni di raffreddamento"].
 
 +
 image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra le impostazioni configurabili dei criteri di suddivisione in livelli."]
@@ -237,8 +234,8 @@ image:screenshot_tiering_initial_policy_settings.png["Uno screenshot che mostra 
 Hai configurato correttamente la suddivisione in livelli dei dati dai volumi sul cluster all'archiviazione di oggetti BLOB di Azure.
 
 .Cosa succederà ora?
-link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"] .
+link:task-licensing-cloud-tiering.html["Assicurati di abbonarti al servizio Cloud Tiering"].
 
-È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"] .
+È possibile esaminare le informazioni sui dati attivi e inattivi del cluster. link:task-managing-tiering.html["Scopri di più sulla gestione delle impostazioni di suddivisione in livelli"].
 
-È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"] .
+È anche possibile creare un archivio di oggetti aggiuntivo nei casi in cui si desideri suddividere i dati da determinati aggregati su un cluster in archivi di oggetti diversi.  Oppure se si prevede di utilizzare FabricPool Mirroring, in cui i dati a livelli vengono replicati in un archivio oggetti aggiuntivo. link:task-managing-object-storage.html["Scopri di più sulla gestione degli archivi di oggetti"].
