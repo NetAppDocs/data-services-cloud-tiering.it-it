@@ -164,7 +164,7 @@ Sì. Controllo https://aws.amazon.com/s3/pricing/["Prezzi di Amazon S3"] , https
 
 === Come posso stimare il risparmio sui miei volumi e ottenere un report sui dati inattivi prima di abilitare Cloud Tiering?
 
-Per ottenere una stima, aggiungi il tuo cluster ONTAP alla NetApp Console e ispezionalo tramite la pagina Cloud Tiering Clusters.  Selezionare *Calcola potenziali risparmi di tiering* per il cluster per avviare il https://bluexp.netapp.com/cloud-tiering-service-tco["Calcolatore TCO del cloud tiering"^] per vedere quanti soldi puoi risparmiare.
+Per ottenere una stima, aggiungi il tuo cluster ONTAP alla NetApp Console e ispezionalo tramite la pagina Cloud Tiering Clusters. Selezionare *Calcola potenziali risparmi di tiering* per il cluster per avviare il https://www.netapp.com/data-services/tiering/tco-calculator["Calcolatore TCO del cloud tiering"^] per vedere quanti soldi puoi risparmiare.
 
 
 
@@ -214,7 +214,7 @@ Se disponi di sistemi Cloud Volumes ONTAP , li troverai nella pagina Cloud Tieri
 
 Dipende da dove si suddividono i dati inattivi.  Per maggiori dettagli fare riferimento ai seguenti link:
 
-* link:task-tiering-onprem-aws.html#prepare-your-ontap-cluster["Livelli di dati su Amazon S3"]
+* link:task-tiering-onprem-aws.html#preparing-your-ontap-clusters["Livelli di dati su Amazon S3"]
 * link:task-tiering-onprem-azure.html#preparing-your-ontap-clusters["Suddivisione dei dati in livelli nell'archiviazione BLOB di Azure"]
 * link:task-tiering-onprem-gcp.html#preparing-your-ontap-clusters["Livelli di dati su Google Cloud Storage"]
 * link:task-tiering-onprem-storagegrid.html#preparing-your-ontap-clusters["Livelli di dati su StorageGRID"]

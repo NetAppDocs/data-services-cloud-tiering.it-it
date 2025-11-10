@@ -105,6 +105,9 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 StorageGRID deve soddisfare i seguenti requisiti.
 
 Versioni StorageGRID supportate:: StorageGRID 10.3 e versioni successive sono supportati.
+
+
+[[preparing-storagegrid]]
 Credenziali S3:: Quando si imposta il tiering su StorageGRID, è necessario fornire a Cloud Tiering una chiave di accesso S3 e una chiave segreta.  Cloud Tiering utilizza le chiavi per accedere ai tuoi bucket.
 +
 --

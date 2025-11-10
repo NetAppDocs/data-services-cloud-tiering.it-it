@@ -123,7 +123,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 === Verifica di disporre delle autorizzazioni necessarie per l'agente
 
-Se hai creato l'agente Console utilizzando la versione 3.9.25 o successiva, sei a posto.  Il ruolo personalizzato che fornisce le autorizzazioni necessarie a un agente per gestire risorse e processi all'interno della rete Azure verrà configurato per impostazione predefinita.  Vedi il https://docs.netapp.com/us-en/bluexp-setup-admin/reference-permissions-azure.html#custom-role-permissions["autorizzazioni di ruolo personalizzate richieste"^] e il https://docs.netapp.com/us-en/bluexp-setup-admin/reference-permissions-azure.html#cloud-tiering["autorizzazioni specifiche richieste per Cloud Tiering"^] .
+Se hai creato l'agente Console utilizzando la versione 3.9.25 o successiva, sei a posto. Il ruolo personalizzato che fornisce le autorizzazioni necessarie a un agente per gestire risorse e processi all'interno della rete Azure verrà configurato per impostazione predefinita. Vedi il https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html["autorizzazioni di ruolo personalizzate richieste"^] e il https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html#tiering["autorizzazioni specifiche richieste per Cloud Tiering"^] .
 
 Se hai creato l'agente utilizzando una versione precedente, dovrai modificare l'elenco delle autorizzazioni per l'account Azure per aggiungere eventuali autorizzazioni mancanti.
 

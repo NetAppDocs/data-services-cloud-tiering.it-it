@@ -183,7 +183,7 @@ I cluster ONTAP nelle seguenti configurazioni possono utilizzare le licenze Clou
 
 === Procedura per cluster esistenti che dispongono di una licenza FabricPool
 
-Quando tulink:task-managing-tiering.html#discovering-additional-clusters-from-bluexp-tiering["scopri uno qualsiasi di questi tipi di cluster speciali in Cloud Tiering"] Cloud Tiering riconosce la licenza FabricPool e la aggiunge alla Console.  Tali cluster continueranno a suddividere i dati in livelli come di consueto.  Alla scadenza della licenza FabricPool , sarà necessario acquistare una licenza Cloud Tiering.
+Quando tulink:task-managing-tiering.html#discovering-additional-clusters-from-cloud-tiering["scopri uno qualsiasi di questi tipi di cluster speciali in Cloud Tiering"] Cloud Tiering riconosce la licenza FabricPool e la aggiunge alla Console. Tali cluster continueranno a suddividere i dati in livelli come di consueto. Alla scadenza della licenza FabricPool , sarà necessario acquistare una licenza Cloud Tiering.
 
 
 
@@ -207,9 +207,9 @@ Tieni presente che, poiché i dati sono suddivisi in due diverse posizioni di ar
 +
 Non configurare la suddivisione in livelli in questa fase.
 
-. link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-byol-license["Acquista una licenza Cloud Tiering"]per la capacità necessaria per il nuovo cluster o cluster.
+. link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-byol-license["Acquista una licenza Cloud Tiering"]per la capacità necessaria per il nuovo cluster o cluster.
 . Nella console<<licenses,aggiungere la licenza al portafoglio digitale>> [aggiungi la licenza].
-. Nel cloud tiering,link:task-managing-tiering.html#discovering-additional-clusters-from-bluexp-tiering["scopri i nuovi cluster"] .
+. Nel cloud tiering,link:task-managing-tiering.html#discovering-additional-clusters-from-cloud-tiering["scopri i nuovi cluster"] .
 . Dalla pagina Cluster, selezionaimage:screenshot_horizontal_more_button.gif["Più icona"] per il cluster e selezionare *Distribuisci licenza*.
 +
 image:screenshot_tiering_deploy_license.png["Uno screenshot che mostra come distribuire una licenza a livelli su un cluster ONTAP ."]

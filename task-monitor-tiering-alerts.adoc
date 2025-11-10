@@ -22,7 +22,7 @@ Al momento, c'è un evento di suddivisione in livelli che apparirà come notific
 
 Suddividere i dati aggiuntivi dal cluster <nome> nell'archiviazione degli oggetti per risparmiare spazio di archiviazione
 
-Questa notifica è una "Raccomandazione" per migliorare l'efficienza del sistema e ridurre i costi di archiviazione.  Indica che un cluster sta suddividendo in livelli meno del 20% dei suoi dati inattivi, compresi i cluster che non stanno suddividendo in livelli alcun dato.  Fornisce un collegamento al https://bluexp.netapp.com/cloud-tiering-service-tco["Calcolatore del costo totale di proprietà e dei risparmi di Cloud Tiering"^] per aiutarti a calcolare il risparmio sui costi.
+Questa notifica è una "Raccomandazione" per migliorare l'efficienza del sistema e ridurre i costi di archiviazione. Indica che un cluster sta suddividendo in livelli meno del 20% dei suoi dati inattivi, compresi i cluster che non stanno suddividendo in livelli alcun dato. Fornisce un collegamento al https://www.netapp.com/data-services/tiering/tco-calculator/["Calcolatore del costo totale di proprietà e dei risparmi di Cloud Tiering"^] per aiutarti a calcolare il risparmio sui costi.
 
 La NetApp Console non invia un'e-mail per questa notifica.
 

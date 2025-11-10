@@ -114,6 +114,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 L'archiviazione di oggetti compatibile con S3 deve soddisfare i seguenti requisiti.
 
+[[preparing-s3-compatible-object-storage]]
 Credenziali S3:: Quando si configura il tiering per l'archiviazione di oggetti compatibile con S3, viene richiesto di creare un bucket S3 o di selezionarne uno esistente.  È necessario fornire a Cloud Tiering una chiave di accesso S3 e una chiave segreta.  Cloud Tiering utilizza le chiavi per accedere al tuo bucket.
 +
 --

@@ -22,7 +22,7 @@ Originariamente supportato sui sistemi AFF, FAS e ONTAP Select con aggregati int
 
 È possibile configurare la suddivisione in livelli per cluster a nodo singolo, cluster configurati HA, cluster in configurazioni Tiering Mirror e configurazioni MetroCluster utilizzando FabricPool Mirror.  Le licenze Cloud Tiering sono condivise tra tutti i cluster.
 
-https://bluexp.netapp.com/cloud-tiering-service-tco["Utilizza il calcolatore TCO di Cloud Tiering per scoprire quanto puoi risparmiare"^].
+https://www.netapp.com/data-services/tiering/tco-calculator/["Utilizza il calcolatore TCO di Cloud Tiering per scoprire quanto puoi risparmiare"^].
 
 
 
@@ -70,7 +70,7 @@ TIP: I sistemi Cloud Volumes ONTAP sono di sola lettura da Cloud Tiering. https:
 * Archiviazione di oggetti compatibile con S3 (ad esempio, MinIO)
 
 
-Le licenze Cloud Tiering possono anche essere condivise con i cluster che suddividono i dati in livelli su IBM Cloud Object Storage.  La configurazione FabricPool deve essere impostata tramite System Manager o ONTAP CLI, malink:task-licensing-cloud-tiering.html#apply-bluexp-tiering-licenses-to-clusters-in-special-configurations["la concessione delle licenze per questo tipo di configurazione viene completata tramite Cloud Tiering."]
+Le licenze Cloud Tiering possono anche essere condivise con i cluster che suddividono i dati in livelli su IBM Cloud Object Storage. La configurazione FabricPool deve essere impostata tramite System Manager o ONTAP CLI, malink:task-licensing-cloud-tiering.html#apply-cloud-tiering-licenses-to-clusters-in-special-configurations["la concessione delle licenze per questo tipo di configurazione viene completata tramite Cloud Tiering."]
 
 
 NOTE: È possibile suddividere i dati dai volumi NAS al cloud pubblico o ai cloud privati, come StorageGRID.  Quando si suddividono in livelli i dati a cui si accede tramite protocolli SAN, NetApp consiglia di utilizzare cloud privati ​​per motivi di connettività.
@@ -131,7 +131,7 @@ Ad esempio, se si dispone di una licenza da 10 TB, tutta la capacità oltre i 10
 
 Non ti verrà addebitato alcun costo sul tuo abbonamento a consumo durante il periodo di prova gratuito o se non hai superato la tua licenza Cloud Tiering BYOL.
 
-link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-paygo-subscription["Scopri come impostare un abbonamento a consumo"].
+link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-paygo-subscription["Scopri come impostare un abbonamento a consumo"].
 
 
 
@@ -147,12 +147,12 @@ Al momento, i contratti annuali non sono supportati quando si passa a Google Clo
 
 Porta la tua licenza acquistando una licenza *Cloud Tiering* da NetApp (in precedenza nota come licenza "Cloud Tiering").  È possibile acquistare licenze della durata di 1, 2 o 3 anni e specificare qualsiasi quantità di capacità di suddivisione in livelli (a partire da un minimo di 10 TiB).  La licenza BYOL Cloud Tiering è una licenza _floating_ che puoi utilizzare su più cluster ONTAP locali.  La capacità totale di suddivisione in livelli definita nella licenza Cloud Tiering può essere utilizzata da tutti i cluster locali.
 
-Dopo aver acquistato una licenza Cloud Tiering, dovrai aggiungerla alla NetApp Console. link:task-licensing-cloud-tiering.html#use-a-bluexp-tiering-byol-license["Scopri come utilizzare una licenza BYOL Cloud Tiering"].
+Dopo aver acquistato una licenza Cloud Tiering, dovrai aggiungerla alla NetApp Console. link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-byol-license["Scopri come utilizzare una licenza BYOL Cloud Tiering"].
 
 Come accennato in precedenza, ti consigliamo di impostare un abbonamento a consumo, anche se hai acquistato una licenza BYOL.
 
 
-NOTE: A partire da agosto 2021, la vecchia licenza * FabricPool* è stata sostituita dalla licenza *Cloud Tiering*. link:task-licensing-cloud-tiering.html#bluexp-tiering-byol-licensing-starting-in-2021["Scopri di più su come la licenza Cloud Tiering è diversa dalla licenza FabricPool"].
+NOTE: A partire da agosto 2021, la vecchia licenza * FabricPool* è stata sostituita dalla licenza *Cloud Tiering*. link:task-licensing-cloud-tiering.html#cloud-tiering-byol-licensing-starting-in-2021["Scopri di più su come la licenza Cloud Tiering è diversa dalla licenza FabricPool"].
 
 
 
