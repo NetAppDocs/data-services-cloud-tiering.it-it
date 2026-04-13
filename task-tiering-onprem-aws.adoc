@@ -33,9 +33,6 @@ Scegli se connettere il tuo cluster ONTAP locale direttamente ad AWS S3 tramite 
 [role="quick-margin-para"]
 Se hai già distribuito l'agente della console nella tua AWS VPC o in sede, sei a posto.  In caso contrario, sarà necessario creare l'agente per suddividere i dati ONTAP nello storage AWS S3.  Sarà inoltre necessario personalizzare le impostazioni di rete dell'agente in modo che possa connettersi ad AWS S3.
 
-[role="quick-margin-para"]
-<<Prepare your agent,Scopri come creare un agente e come definire le impostazioni di rete richieste.>>
-
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"]Prepara il tuo cluster ONTAP on-premise
 [role="quick-margin-para"]
 Scopri il tuo cluster ONTAP nella NetApp Console, verifica che il cluster soddisfi i requisiti minimi e personalizza le impostazioni di rete in modo che il cluster possa connettersi ad AWS S3.
