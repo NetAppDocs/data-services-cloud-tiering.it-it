@@ -20,8 +20,10 @@ Scopri le novità di NetApp Cloud Tiering.
 
 == 13 aprile 2026
 
-[NOTE]
-====
+
+
+=== NetApp Cloud Tiering non è più disponibile
+
 NetApp Cloud Tiering non è più disponibile per l'acquisto o il rinnovo della licenza a partire dal 26 aprile 2026.
 
 I clienti esistenti possono continuare a utilizzare e a ricevere assistenza per NetApp Cloud Tiering fino alla scadenza del loro abbonamento o contratto di licenza. Dopo la scadenza dell'abbonamento, i clienti non avranno più accesso alle funzionalità o all'assistenza di NetApp Cloud Tiering.
@@ -32,7 +34,6 @@ NetApp consiglia ai clienti di collaborare con il proprio rappresentante NetApp 
 * link:https://go.digital.netapp.com/rs/683-HWH-936/images/Cloud-Tiering-EOA-FAQ-v3.pdf?version=0&mkt_tok=NjgzLUhXSC05MzYAAAGgvTOT_rplJe_ZtlY4PQAQRQlewsDa0W4JR55muT0KCThR46zI7-uOhIYfVsxODDKFrnYYvy5uZzvhEKHOwBI["NetApp Cloud Tiering Domande frequenti sulla fine della disponibilità"]
 
 
-====
 
 
 == 06 ottobre 2025
