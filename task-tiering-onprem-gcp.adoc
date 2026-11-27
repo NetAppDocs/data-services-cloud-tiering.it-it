@@ -18,6 +18,7 @@ Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​�
 
 
 
+[[quick-start]]
 == Avvio rapido
 
 Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle sezioni rimanenti per i dettagli completi.
@@ -48,6 +49,7 @@ Al termine del periodo di prova gratuito, puoi pagare Cloud Tiering tramite un a
 
 
 
+[[requirements]]
 == Requisiti
 
 Verifica il supporto per il tuo cluster ONTAP , configura la rete e prepara l'archiviazione degli oggetti.
@@ -61,6 +63,8 @@ NOTE: La comunicazione tra l'agente e Google Cloud Storage è riservata esclusiv
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === Prepara i tuoi cluster ONTAP
 
 I cluster ONTAP devono soddisfare i seguenti requisiti quando si suddividono i dati in livelli su Google Cloud Storage.
@@ -103,6 +107,7 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup .  L'installazione funziona come
 
 
 
+[[discover-an-ontap-cluster]]
 === Scopri un cluster ONTAP
 
 Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere il sistema ONTAP locale alla NetApp Console .
@@ -111,6 +116,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[create-or-switch-console-agents]]
 === Crea o cambia agenti della console
 
 Per suddividere i dati nel cloud è necessario un agente Console.  Quando si suddividono i dati in livelli su Google Cloud Storage, è necessario che un agente sia disponibile in una VPC di Google Cloud Platform.  Sarà necessario creare un nuovo agente o assicurarsi che l'agente attualmente selezionato risieda in Google Cloud.
@@ -121,6 +127,7 @@ Per suddividere i dati nel cloud è necessario un agente Console.  Quando si sud
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === Preparare la rete per l'agente della console
 
 Assicurarsi che l'agente della console disponga delle connessioni di rete richieste.
@@ -140,6 +147,8 @@ https://cloud.google.com/vpc/docs/configure-private-google-access["Accesso priva
 
 
 
+[[prepare-google-cloud-storage]]
+[[preparing-google-cloud-storage]]
 === Preparare Google Cloud Storage
 
 Quando si imposta la suddivisione in livelli, è necessario fornire le chiavi di accesso all'archiviazione per un account di servizio dotato di autorizzazioni di amministratore dell'archiviazione.  Un account di servizio consente a Cloud Tiering di autenticare e accedere ai bucket di Cloud Storage utilizzati per il tiering dei dati. Le chiavi sono necessarie affinché Google Cloud Storage sappia chi sta effettuando la richiesta.
@@ -164,6 +173,7 @@ Sarà necessario immettere le chiavi in seguito, quando si configura Cloud Tieri
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-google-cloud-storage]]
 == Suddividi i dati inattivi dal tuo primo cluster a Google Cloud Storage
 
 Dopo aver preparato l'ambiente Google Cloud, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.

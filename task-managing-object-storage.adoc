@@ -18,6 +18,7 @@ Dopo aver configurato i cluster ONTAP locali per suddividere i dati in livelli i
 
 
 
+[[view-object-stores-configured-for-a-cluster]]
 == Visualizza gli archivi di oggetti configurati per un cluster
 
 È possibile visualizzare tutti gli archivi di oggetti configurati per ciascun cluster e a quali aggregati sono collegati.
@@ -35,6 +36,8 @@ image:screenshot_tiering_object_store_view.png["Uno screenshot che mostra le inf
 
 
 
+[[add-a-new-object-store]]
+[[adding-a-new-object-store]]
 == Aggiungi un nuovo archivio oggetti
 
 È possibile aggiungere un nuovo archivio oggetti per gli aggregati nel cluster.  Dopo averlo creato, puoi allegarlo a un aggregato.
@@ -87,6 +90,8 @@ Ora puoi collegare l'archivio oggetti a un aggregato nel tuo cluster.
 
 
 
+[[attach-a-second-object-store-to-an-aggregate-for-mirroring]]
+[[attaching-a-second-object-store-to-an-aggregate-for-mirroring]]
 == Collegare un secondo archivio oggetti a un aggregato per il mirroring
 
 È possibile collegare un secondo archivio oggetti a un aggregato per creare un mirror FabricPool per suddividere in livelli sincroni i dati in due archivi oggetti.  È necessario che un archivio oggetti sia già collegato all'aggregato. https://docs.netapp.com/us-en/ontap/fabricpool/create-mirror-task.html["Scopri di più sugli specchi FabricPool"^] .
@@ -114,6 +119,8 @@ Lo stato Mirror apparirà come "Sincronizzazione in corso" mentre i 2 archivi di
 
 
 
+[[swap-the-primary-and-mirror-object-store]]
+[[swapping-the-primary-and-mirror-object-store]]
 == Scambia l'archivio oggetti primario e mirror
 
 È possibile scambiare l'archivio oggetti primario e mirror con un aggregato.  Lo specchio dell'archivio oggetti diventa primario e il primario originale diventa lo specchio.
@@ -132,6 +139,8 @@ image:screenshot_tiering_mirror_swap.png["Uno screenshot che mostra l'opzione De
 
 
 
+[[remove-a-mirror-object-store-from-an-aggregate]]
+[[removing-a-mirror-object-store-from-an-aggregate]]
 == Rimuovere un archivio di oggetti mirror da un aggregato
 
 È possibile rimuovere un mirror FabricPool se non è più necessario replicare su un archivio oggetti aggiuntivo.
@@ -154,6 +163,7 @@ NOTE: Quando si rimuove l'archivio oggetti mirror da una configurazione MetroClu
 
 
 
+[[migrate-your-tiered-data-to-a-different-cloud-provider]]
 == Migra i tuoi dati a livelli verso un diverso provider cloud
 
 Cloud Tiering ti consente di migrare facilmente i tuoi dati suddivisi in livelli verso un diverso provider cloud.  Ad esempio, se si desidera passare da Amazon S3 ad Azure Blob, è possibile seguire i passaggi elencati sopra in questo ordine:

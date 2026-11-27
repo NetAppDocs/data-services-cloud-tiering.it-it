@@ -18,12 +18,14 @@ Questa sezione FAQ può aiutarti se stai cercando una risposta rapida a una doma
 
 
 
+[[cloud-tiering-service]]
 == Servizio di Cloud Tiering
 
 Le seguenti FAQ riguardano il funzionamento del Cloud Tiering.
 
 
 
+[[what-are-the-benefits-of-using-the-cloud-tiering-service]]
 === Quali sono i vantaggi dell'utilizzo del servizio Cloud Tiering?
 
 Cloud Tiering affronta le sfide che derivano dalla rapida crescita dei dati, offrendoti vantaggi quali:
@@ -36,36 +38,42 @@ Cloud Tiering affronta le sfide che derivano dalla rapida crescita dei dati, off
 
 
 
+[[what-kind-of-data-is-useful-to-tier-to-the-cloud]]
 === Che tipo di dati è utile trasferire nel cloud?
 
 In sostanza, tutti i dati considerati inattivi sui sistemi di archiviazione primari e secondari rappresentano un buon obiettivo da spostare nel cloud.  Nei sistemi primari, tali dati possono includere snapshot, registrazioni storiche e progetti completati.  Nei sistemi secondari, ciò include tutti i volumi che contengono copie di dati primari realizzate per scopi di ripristino di emergenza e backup.
 
 
 
+[[can-i-tier-data-from-both-nas-volumes-and-san-volumes]]
 === Posso suddividere in livelli i dati provenienti sia da volumi NAS che da volumi SAN?
 
 Sì, è possibile suddividere i dati dai volumi NAS al cloud pubblico o a cloud privati, come StorageGRID.  Quando si suddividono in livelli i dati a cui si accede tramite protocolli SAN, NetApp consiglia di utilizzare cloud privati ​​perché i protocolli SAN sono più sensibili ai problemi di connettività rispetto ai NAS.
 
 
 
+[[what-is-the-definition-of-inactive-data-or-infrequently-used-data-and-how-is-that-controlled]]
 === Qual è la definizione di dati inattivi o dati utilizzati raramente e come vengono controllati?
 
 La definizione di ciò che può essere definito anche cold data è: "blocchi di volume (metadati esclusi) a cui non si è avuto accesso per un certo periodo di tempo".  La “quantità di tempo” è determinata da un attributo della politica di suddivisione in livelli denominato cooling-days.
 
 
 
+[[will-cloud-tiering-retain-my-storage-efficiency-savings-in-the-cloud-tier]]
 === Cloud Tiering manterrà i risparmi in termini di efficienza di archiviazione nel livello cloud?
 
 Sì, le efficienze di archiviazione a livello di volume ONTAP, quali compressione, deduplicazione e compattazione, vengono preservate quando si spostano i dati al livello cloud.
 
 
 
+[[what-is-the-difference-between-fabricpool-and-cloud-tiering]]
 === Qual è la differenza tra FabricPool e Cloud Tiering?
 
 FabricPool è la tecnologia di tiering ONTAP che può essere autogestita tramite ONTAP CLI e System Manager oppure gestita come servizio tramite Cloud Tiering.  Cloud Tiering trasforma FabricPool in un servizio gestito con processi di automazione avanzati, sia su ONTAP che nel cloud, offrendo maggiore visibilità e controllo sul tiering nelle distribuzioni ibride e multi-cloud.
 
 
 
+[[can-the-data-tiered-to-the-cloud-be-used-for-disaster-recovery-or-for-backuparchive]]
 === I dati archiviati nel cloud possono essere utilizzati per il disaster recovery o per il backup/archiviazione?
 
 No. Poiché i metadati del volume non vengono mai suddivisi in livelli a partire dal livello delle prestazioni, non è possibile accedere direttamente ai dati archiviati nell'archiviazione degli oggetti.
@@ -74,42 +82,49 @@ Tuttavia, Cloud Tiering può essere utilizzato per ottenere backup e DR convenie
 
 
 
+[[is-cloud-tiering-applied-at-the-volume-or-aggregate-level]]
 === Il Cloud Tiering viene applicato a livello di volume o di aggregato?
 
 Il Cloud Tiering viene abilitato a livello di volume associando una policy di tiering a ciascun volume.  L'identificazione dei dati a freddo avviene a livello di blocco.
 
 
 
+[[how-does-cloud-tiering-determine-which-blocks-to-tier-to-the-cloud]]
 === In che modo Cloud Tiering determina quali blocchi assegnare al cloud?
 
 La politica di suddivisione in livelli associata al volume è il meccanismo che controlla quali blocchi vengono suddivisi in livelli e quando.  La policy definisce il tipo di blocchi di dati (snapshot, dati utente o entrambi) e il periodo di raffreddamento. Vederelink:concept-cloud-tiering.html#volume-tiering-policies["Criteri di suddivisione in livelli del volume"] per i dettagli.
 
 
 
+[[how-does-cloud-tiering-affect-the-volume-capacity]]
 === In che modo Cloud Tiering influisce sulla capacità del volume?
 
 Il Cloud Tiering non ha alcun effetto sulla capacità del volume, bensì sull'utilizzo del livello di prestazioni dell'aggregato.
 
 
 
+[[does-cloud-tiering-enable-inactive-data-reporting]]
 === Cloud Tiering consente la segnalazione dei dati inattivi?
 
 Sì, Cloud Tiering abilita la segnalazione dei dati inattivi (IDR) su ogni aggregato.  Questa impostazione ci consente di identificare la quantità di dati inattivi che possono essere suddivisi in livelli di archiviazione di oggetti a basso costo.
 
 
 
+[[how-long-does-it-take-idr-to-show-information-from-the-moment-i-start-running-it]]
 === Quanto tempo impiega IDR a mostrare le informazioni dal momento in cui inizio a eseguirlo?
 
 IDR inizia a mostrare le informazioni una volta trascorso il periodo di raffreddamento configurato.  Utilizzando ONTAP 9.7 e versioni precedenti, IDR aveva un periodo di raffreddamento non regolabile di 31 giorni.  A partire da ONTAP 9.8, il periodo di raffreddamento IDR può essere configurato fino a 183 giorni.
 
 
 
+[[licenses-and-costs]]
 == Licenze e costi
 
 Le seguenti FAQ riguardano le licenze e i costi per l'utilizzo di Cloud Tiering.
 
 
 
+[[how-much-does-using-cloud-tiering-cost]]
 === Quanto costa utilizzare Cloud Tiering?
 
 Quando si trasferiscono i dati inattivi al cloud pubblico:
@@ -124,12 +139,14 @@ Il trasferimento di dati inattivi a un sistema NetApp StorageGRID (cloud privato
 
 
 
+[[can-i-have-both-a-byol-and-paygo-license-for-the-same-ontap-cluster]]
 === Posso avere sia una licenza BYOL che una licenza PAYGO per lo stesso cluster ONTAP ?
 
 Sì. Cloud Tiering consente di utilizzare una licenza BYOL, un abbonamento PAYGO o una combinazione di entrambi.
 
 
 
+[[what-happens-if-i-have-reached-the-byol-capacity-limit-or-if-my-byol-license-expires]]
 === Cosa succede se ho raggiunto il limite di capacità BYOL o se la mia licenza BYOL scade?
 
 Se si raggiunge il limite di capacità BYOL o se la licenza BYOL scade, la suddivisione in livelli dei nuovi dati inattivi si interrompe.  Tutti i dati precedentemente suddivisi in livelli rimangono accessibili, il che significa che è possibile recuperarli e utilizzarli.  Una volta recuperati, questi dati vengono spostati nuovamente dal cloud al livello di prestazioni.
@@ -138,78 +155,91 @@ Tuttavia, se si dispone di un abbonamento al marketplace PAYGO per _BlueXP - Dep
 
 
 
+[[does-the-cloud-tiering-license-include-the-egress-charges-from-the-cloud-provider]]
 === La licenza Cloud Tiering include i costi di uscita dal provider cloud?
 
 No, non lo è.
 
 
 
+[[is-rehydration-of-on-premises-system-subject-to-the-egress-cost-charged-by-the-cloud-providers]]
 === La reidratazione del sistema on-premise è soggetta ai costi di uscita addebitati dai provider cloud?
 
 Sì. Tutte le letture dal cloud pubblico sono soggette a tariffe di uscita.
 
 
 
+[[how-can-i-estimate-my-cloud-charges-is-there-a-what-if-mode-for-cloud-tiering]]
 === Come posso stimare i costi del mio cloud?  Esiste una modalità "cosa succederebbe se" per Cloud Tiering?
 
 Il modo migliore per stimare quanto ti addebiterà un provider cloud per l'hosting dei tuoi dati è utilizzare i loro calcolatori: https://calculator.aws/#/["AWS"] , https://azure.microsoft.com/en-us/pricing/calculator/["Azzurro"] E https://cloud.google.com/products/calculator["Google Cloud"] .
 
 
 
+[[are-there-any-extra-charges-by-the-cloud-providers-for-readingretrieving-data-from-the-object-storage-to-the-on-premises-storage]]
 === Ci sono costi aggiuntivi da parte dei provider cloud per la lettura/recupero dei dati dall'archiviazione degli oggetti all'archiviazione locale?
 
 Sì. Controllo https://aws.amazon.com/s3/pricing/["Prezzi di Amazon S3"] , https://azure.microsoft.com/en-us/pricing/details/storage/blobs/["Prezzi dei blocchi Blob"] , E https://cloud.google.com/storage/pricing["Prezzi dell'archiviazione cloud"] per i costi aggiuntivi sostenuti per la lettura/recupero dei dati.
 
 
 
+[[how-can-i-estimate-my-volumes-savings-and-get-a-cold-data-report-before-i-enable-cloud-tiering]]
 === Come posso stimare il risparmio sui miei volumi e ottenere un report sui dati inattivi prima di abilitare Cloud Tiering?
 
 Per ottenere una stima, aggiungi il tuo cluster ONTAP alla NetApp Console e ispezionalo tramite la pagina Cloud Tiering Clusters. Selezionare *Calcola potenziali risparmi di tiering* per il cluster per avviare il https://www.netapp.com/data-services/tiering/tco-calculator["Calcolatore TCO del cloud tiering"^] per vedere quanti soldi puoi risparmiare.
 
 
 
+[[how-am-i-charged-for-tiering-when-i-am-using-an-ontap-metrocluster]]
 === Come mi vengono addebitati i costi di suddivisione in livelli quando utilizzo un ONTAP MetroCluster?
 
 Se utilizzata in ambienti MetroCluster , la licenza a livelli totali viene applicata all'utilizzo di entrambi i cluster.  Ad esempio, se si dispone di una licenza per 100 TiB di tiering, la capacità di tiering utilizzata da ciascun cluster contribuisce alla capacità totale di 100 TiB.
 
 
 
+[[ontap]]
 == ONTAP
 
 Le seguenti domande riguardano ONTAP.
 
 
 
+[[which-ontap-versions-does-cloud-tiering-support]]
 === Quali versioni ONTAP supporta Cloud Tiering?
 
 Cloud Tiering supporta ONTAP versione 9.2 e successive.
 
 
 
+[[what-types-of-ontap-systems-are-supported]]
 === Quali tipi di sistemi ONTAP sono supportati?
 
 Cloud Tiering è supportato con cluster AFF, FAS e ONTAP Select a nodo singolo e ad alta disponibilità.  Sono supportati anche i cluster nelle configurazioni FabricPool Mirror e MetroCluster .
 
 
 
+[[can-i-tier-data-from-fas-systems-with-hdds-only]]
 === Posso suddividere in livelli i dati provenienti da sistemi FAS solo con HDD?
 
 Sì, a partire da ONTAP 9.8 è possibile suddividere in livelli i dati provenienti da volumi ospitati su aggregati HDD.
 
 
 
+[[can-i-tier-data-from-an-aff-joined-to-a-cluster-that-has-fas-nodes-with-hdds]]
 === Posso suddividere in livelli i dati da un AFF unito a un cluster che ha nodi FAS con HDD?
 
 Sì. Cloud Tiering può essere configurato per suddividere in livelli i volumi ospitati su qualsiasi aggregato.  La configurazione del tiering dei dati è irrilevante rispetto al tipo di controller utilizzato e al fatto che il cluster sia eterogeneo o meno.
 
 
 
+[[what-about-cloud-volumes-ontap]]
 === Che dire di Cloud Volumes ONTAP?
 
 Se disponi di sistemi Cloud Volumes ONTAP , li troverai nella pagina Cloud Tiering Clusters, così avrai una visione completa della suddivisione in livelli dei dati nella tua infrastruttura cloud ibrida.  Tuttavia, i sistemi Cloud Volumes ONTAP sono di sola lettura da Cloud Tiering.  Non è possibile impostare il tiering dei dati su Cloud Volumes ONTAP da Cloud Tiering. https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-tiering.html["È possibile impostare il tiering per i sistemi Cloud Volumes ONTAP dal sistema ONTAP nella NetApp Console"^] .
 
 
 
+[[what-other-requirements-are-necessary-for-my-ontap-clusters]]
 === Quali altri requisiti sono necessari per i miei cluster ONTAP ?
 
 Dipende da dove si suddividono i dati inattivi.  Per maggiori dettagli fare riferimento ai seguenti link:
@@ -223,12 +253,14 @@ Dipende da dove si suddividono i dati inattivi.  Per maggiori dettagli fare rife
 
 
 
+[[object-storage]]
 == Archiviazione di oggetti
 
 Le seguenti domande riguardano l'archiviazione degli oggetti.
 
 
 
+[[which-object-storage-providers-are-supported]]
 === Quali provider di archiviazione di oggetti sono supportati?
 
 Cloud Tiering supporta i seguenti provider di archiviazione di oggetti:
@@ -243,12 +275,14 @@ Cloud Tiering supporta i seguenti provider di archiviazione di oggetti:
 
 
 
+[[can-i-use-my-own-bucketcontainer]]
 === Posso usare il mio secchio/contenitore?
 
 Sì, puoi. Quando si imposta la suddivisione in livelli dei dati, è possibile scegliere se aggiungere un nuovo bucket/contenitore o selezionarne uno esistente.
 
 
 
+[[which-regions-are-supported]]
 === Quali regioni sono supportate?
 
 * link:reference-aws-support.html["Regioni AWS supportate"]
@@ -258,66 +292,77 @@ Sì, puoi. Quando si imposta la suddivisione in livelli dei dati, è possibile s
 
 
 
+[[which-s3-storage-classes-are-supported]]
 === Quali classi di archiviazione S3 sono supportate?
 
 Cloud Tiering supporta la suddivisione in livelli dei dati nelle classi di archiviazione _Standard_, _Standard-Infrequent Access_, _One Zone-Infrequent Access_, _Intelligent Tiering_ e _Glacier Instant Retrieval_.  Vederelink:reference-aws-support.html["Classi di archiviazione S3 supportate"] per maggiori dettagli.
 
 
 
+[[why-are-amazon-s3-glacier-flexible-and-s3-glacier-deep-archive-not-supported-by-cloud-tiering]]
 === Perché Amazon S3 Glacier Flexible e S3 Glacier Deep Archive non sono supportati da Cloud Tiering?
 
 Il motivo principale per cui Amazon S3 Glacier Flexible e S3 Glacier Deep Archive non sono supportati è che Cloud Tiering è progettato come una soluzione di tiering ad alte prestazioni, pertanto i dati devono essere costantemente disponibili e rapidamente accessibili per il recupero.  Con S3 Glacier Flexible e S3 Glacier Deep Archive, il recupero dei dati può durare da pochi minuti a 48 ore.
 
 
 
+[[can-i-use-other-s3-compatible-object-storage-services-such-as-minio-with-cloud-tiering]]
 === Posso utilizzare altri servizi di archiviazione di oggetti compatibili con S3, come MinIO, con Cloud Tiering?
 
 Sì, la configurazione dell'archiviazione di oggetti compatibile con S3 tramite l'interfaccia utente di Tiering è supportata per i cluster che utilizzano ONTAP 9.8 e versioni successive. link:task-tiering-onprem-s3-compat.html["Vedi i dettagli qui"].
 
 
 
+[[which-azure-blob-access-tiers-are-supported]]
 === Quali livelli di accesso di Azure Blob sono supportati?
 
 Cloud Tiering supporta il data tiering nei livelli di accesso _Hot_ o _Cool_ per i dati inattivi.  Vederelink:reference-azure-support.html["Livelli di accesso supportati ad Azure Blob"] per maggiori dettagli.
 
 
 
+[[which-storage-classes-are-supported-for-google-cloud-storage]]
 === Quali classi di archiviazione sono supportate da Google Cloud Storage?
 
 Cloud Tiering supporta la suddivisione in livelli dei dati nelle classi di archiviazione _Standard_, _Nearline_, _Coldline_ e _Archive_.  Vederelink:reference-google-support.html["Classi di archiviazione Google Cloud supportate"] per maggiori dettagli.
 
 
 
+[[does-cloud-tiering-support-the-use-of-lifecycle-management-policies]]
 === Cloud Tiering supporta l'uso di policy di gestione del ciclo di vita?
 
 Sì. È possibile abilitare la gestione del ciclo di vita in modo che Cloud Tiering trasferisca i dati dalla classe di archiviazione/livello di accesso predefinito a un livello più conveniente dopo un certo numero di giorni.  La regola del ciclo di vita viene applicata a tutti gli oggetti nel bucket selezionato per Amazon S3 e Google Cloud Storage e a tutti i contenitori nell'account di archiviazione selezionato per Azure Blob.
 
 
 
+[[does-cloud-tiering-use-one-object-store-for-the-entire-cluster-or-one-per-aggregate]]
 === Cloud Tiering utilizza un archivio oggetti per l'intero cluster o uno per aggregato?
 
 In una configurazione tipica è presente un archivio oggetti per l'intero cluster.  A partire da agosto 2022, è possibile utilizzare la pagina *Configurazione avanzata* per aggiungere ulteriori archivi di oggetti per un cluster e quindi collegare archivi di oggetti diversi a diversi aggregati oppure collegare 2 archivi di oggetti a un aggregato per il mirroring.
 
 
 
+[[can-multiple-buckets-be-attached-to-the-same-aggregate]]
 === È possibile collegare più secchi allo stesso aggregato?
 
 È possibile collegare fino a due bucket per aggregato ai fini del mirroring, in cui i dati inattivi vengono suddivisi in livelli sincronizzati in entrambi i bucket.  I bucket possono provenire da diversi fornitori e da diverse località.  A partire da agosto 2022, sarà possibile utilizzare la pagina *Configurazione avanzata* per collegare due archivi di oggetti a un singolo aggregato.
 
 
 
+[[can-different-buckets-be-attached-to-different-aggregates-in-the-same-cluster]]
 === È possibile collegare bucket diversi a aggregati diversi nello stesso cluster?
 
 Sì. La migliore pratica generale è quella di collegare un singolo bucket a più aggregati.  Tuttavia, quando si utilizza il cloud pubblico, esiste una limitazione massima di IOPS per i servizi di archiviazione di oggetti, pertanto è necessario prendere in considerazione più bucket.
 
 
 
+[[what-happens-with-the-tiered-data-when-you-migrate-a-volume-from-one-cluster-to-another]]
 === Cosa succede ai dati suddivisi in livelli quando si migra un volume da un cluster a un altro?
 
 Quando si migra un volume da un cluster a un altro, tutti i dati inattivi vengono letti dal livello cloud.  La posizione di scrittura sul cluster di destinazione dipende dall'abilitazione o meno della suddivisione in livelli e dal tipo di criterio di suddivisione in livelli utilizzato sui volumi di origine e di destinazione.
 
 
 
+[[what-happens-with-the-tiered-data-when-you-move-a-volume-from-one-node-to-another-in-the-same-cluster]]
 === Cosa succede ai dati suddivisi in livelli quando si sposta un volume da un nodo a un altro nello stesso cluster?
 
 Se l'aggregato di destinazione non ha un livello cloud associato, i dati vengono letti dal livello cloud dell'aggregato di origine e scritti interamente nel livello locale dell'aggregato di destinazione.  Se l'aggregato di destinazione ha un livello cloud collegato, i dati vengono letti dal livello cloud dell'aggregato di origine e prima scritti nel livello locale dell'aggregato di destinazione, per facilitare un passaggio rapido.  Successivamente, in base alla politica di suddivisione in livelli utilizzata, viene scritto nel livello cloud.
@@ -326,36 +371,42 @@ A partire da ONTAP 9.6, se l'aggregato di destinazione utilizza lo stesso livell
 
 
 
+[[how-can-i-bring-my-tiered-data-back-on-premises-to-the-performance-tier]]
 === Come posso riportare i miei dati a livelli in locale al livello di prestazioni?
 
 La riscrittura viene generalmente eseguita sulle letture e dipende dal tipo di policy di suddivisione in livelli.  Prima di ONTAP 9.8, la riscrittura dell'intero volume poteva essere effettuata con un'operazione di _spostamento del volume_.  A partire da ONTAP 9.8, l'interfaccia utente di Tiering offre le opzioni per *Ripristinare tutti i dati* o *Ripristinare il file system attivo*. link:task-managing-tiering.html#migrating-data-from-the-cloud-tier-back-to-the-performance-tier["Scopri come riportare i dati al livello di prestazioni"].
 
 
 
+[[when-replacing-an-existing-afffas-controller-with-a-new-one-would-the-tiered-data-be-migrated-back-on-prem]]
 === Quando si sostituisce un controller AFF/ FAS esistente con uno nuovo, i dati suddivisi in livelli verrebbero migrati nuovamente in locale?
 
 No. Durante la procedura di "scambio di teste", l'unica cosa che cambia è la proprietà dell'aggregato.  In questo caso, verrà modificato il controller senza alcun trasferimento di dati.
 
 
 
+[[can-i-use-the-cloud-providers-console-or-object-storage-explorers-to-look-at-the-data-tiered-to-a-bucket-can-i-use-the-data-stored-in-the-object-storage-directly-without-ontap]]
 === Posso utilizzare la console del provider cloud o gli esploratori di archiviazione degli oggetti per esaminare i dati suddivisi in livelli in un bucket?  Posso utilizzare i dati memorizzati nell'archivio oggetti direttamente senza ONTAP?
 
 No. Gli oggetti creati e distribuiti sul cloud non contengono un singolo file, ma fino a 1.024 blocchi da 4 KB provenienti da più file.  I metadati di un volume rimangono sempre nel livello locale.
 
 
 
+[[console-agents]]
 == Agenti della console
 
 Le seguenti domande riguardano l'agente Console.
 
 
 
+[[what-is-the-console-agent]]
 === Che cos'è l'agente Console?
 
 L'agente Console è un software in esecuzione su un'istanza di elaborazione all'interno del tuo account cloud o in locale, che consente alla NetApp Console di gestire in modo sicuro le risorse cloud. Per utilizzare il servizio Cloud Tiering, è necessario distribuire un agente.
 
 
 
+[[where-does-the-console-agent-need-to-be-installed]]
 === Dove deve essere installato l'agente Console?
 
 * Quando si suddividono i dati in livelli su S3, l'agente può risiedere in un VPC AWS o nei locali dell'utente.
@@ -366,28 +417,33 @@ L'agente Console è un software in esecuzione su un'istanza di elaborazione all'
 
 
 
+[[can-i-deploy-the-console-agent-on-premises]]
 === Posso distribuire l'agente Console in locale?
 
 Sì. Il software dell'agente può essere scaricato e installato manualmente su un host Linux nella tua rete. https://docs.netapp.com/us-en/bluexp-setup-admin/task-install-connector-on-prem.html["Scopri come installare l'agente nei tuoi locali"] .
 
 
 
+[[is-an-account-with-a-cloud-service-provider-required-before-using-cloud-tiering]]
 === È necessario un account presso un fornitore di servizi cloud prima di utilizzare Cloud Tiering?
 
 Sì. È necessario disporre di un account prima di poter definire l'archiviazione degli oggetti che si desidera utilizzare.  È inoltre necessario un account presso un provider di archiviazione cloud quando si configura l'agente nel cloud su una VPC o una VNet.
 
 
 
+[[what-are-the-implications-if-the-console-agent-fails]]
 === Quali sono le implicazioni se l'agente della console non funziona?
 
 In caso di guasto di un agente, viene compromessa solo la visibilità negli ambienti a livelli.  Tutti i dati sono accessibili e i dati freddi appena identificati vengono automaticamente suddivisi in livelli nell'archiviazione degli oggetti.
 
 
 
+[[tiering-policies]]
 == Politiche di tiering
 
 
 
+[[what-are-the-available-tiering-policies]]
 === Quali sono le politiche di suddivisione in livelli disponibili?
 
 Esistono quattro politiche di suddivisione in livelli:
@@ -402,66 +458,77 @@ link:concept-cloud-tiering.html#volume-tiering-policies["Scopri di più sulle po
 
 
 
+[[at-which-point-is-my-data-is-considered-cold]]
 === A che punto i miei dati sono considerati freddi?
 
 Poiché la suddivisione in livelli dei dati viene eseguita a livello di blocco, un blocco di dati viene considerato freddo dopo che non è stato utilizzato per un certo periodo di tempo, definito dall'attributo minimum-cooling-days della policy di suddivisione in livelli.  L'intervallo applicabile è di 2-63 giorni con ONTAP 9.7 e versioni precedenti, oppure di 2-183 giorni a partire da ONTAP 9.8.
 
 
 
+[[what-is-the-default-cooling-period-for-data-before-it-is-tiered-to-the-cloud-tier]]
 === Qual è il periodo di raffreddamento predefinito per i dati prima che vengano trasferiti al livello cloud?
 
 Il periodo di raffreddamento predefinito per la policy Cold Snapshot è di 2 giorni, mentre il periodo di raffreddamento predefinito per Cold User Data e Snapshot è di 31 giorni.  Il parametro cooling-days non è applicabile alla politica All Tiering.
 
 
 
+[[is-all-the-tiered-data-retrieved-from-object-storage-when-i-do-a-full-backup]]
 === Quando eseguo un backup completo, tutti i dati suddivisi in livelli vengono recuperati dall'archiviazione degli oggetti?
 
 Durante il backup completo vengono letti tutti i dati freddi.  Il recupero dei dati dipende dalla politica di suddivisione in livelli utilizzata.  Quando si utilizzano i criteri Tutti i dati utente e snapshot non utilizzati, i dati non utilizzati non vengono riscritti nel livello di prestazioni.  Quando si utilizza il criterio Cold Snapshots, solo nel caso in cui per il backup venga utilizzato un vecchio snapshot, verranno recuperati i relativi blocchi cold.
 
 
 
+[[can-you-choose-a-tiering-size-per-volume]]
 === È possibile scegliere una dimensione di suddivisione in livelli per volume?
 
 No. Tuttavia, puoi scegliere quali volumi sono idonei per la suddivisione in livelli, il tipo di dati da suddividere in livelli e il relativo periodo di raffreddamento.  Ciò avviene associando una politica di suddivisione in livelli a quel volume.
 
 
 
+[[is-the-all-user-data-policy-the-only-option-for-data-protection-volumes]]
 === La politica All User Data è l'unica opzione per i volumi di protezione dei dati?
 
 No. I volumi di protezione dei dati (DP) possono essere associati a una qualsiasi delle tre policy disponibili.  Il tipo di policy utilizzata sui volumi di origine e di destinazione (DP) determina la posizione di scrittura dei dati.
 
 
 
+[[does-resetting-the-tiering-policy-of-a-volume-to-none-rehydrate-the-cold-data-or-just-prevent-future-cold-blocks-from-being-moved-to-the-cloud]]
 === Reimpostare la policy di suddivisione in livelli di un volume su Nessuno ripristina i dati inattivi o impedisce semplicemente che i futuri blocchi inattivi vengano spostati nel cloud?
 
 Quando si reimposta una policy di tiering non avviene alcuna reidratazione, ma ciò impedirà che nuovi blocchi freddi vengano spostati nel livello cloud.
 
 
 
+[[after-tiering-data-to-the-cloud-can-i-change-the-tiering-policy]]
 === Dopo aver suddiviso i dati nel cloud, posso modificare la politica di suddivisione in livelli?
 
 Sì. Il comportamento dopo la modifica dipende dalla nuova policy associata.
 
 
 
+[[what-should-i-do-if-i-want-to-ensure-certain-data-is-not-moved-to-the-cloud]]
 === Cosa devo fare per assicurarmi che determinati dati non vengano spostati nel cloud?
 
 Non associare una policy di suddivisione in livelli al volume contenente tali dati.
 
 
 
+[[where-is-the-metadata-of-the-files-stored]]
 === Dove vengono archiviati i metadati dei file?
 
 I metadati di un volume vengono sempre archiviati localmente, sul livello delle prestazioni, e non vengono mai trasferiti sul cloud.
 
 
 
+[[networking-and-security]]
 == Rete e sicurezza
 
 Le seguenti domande riguardano la rete e la sicurezza.
 
 
 
+[[what-are-the-networking-requirements]]
 === Quali sono i requisiti di rete?
 
 * Il cluster ONTAP avvia una connessione HTTPS sulla porta 443 con il provider di archiviazione degli oggetti.
@@ -483,18 +550,21 @@ Per maggiori dettagli, vedere:
 
 
 
+[[what-tools-can-i-use-for-monitoring-and-reporting-in-order-to-manage-cold-data-stored-in-the-cloud]]
 === Quali strumenti posso utilizzare per il monitoraggio e la creazione di report per gestire i dati inattivi archiviati nel cloud?
 
 Oltre al Cloud Tiering, https://docs.netapp.com/us-en/active-iq-unified-manager/["Active IQ Unified Manager"^] E https://docs.netapp.com/us-en/active-iq/index.html["consulente digitale"^] può essere utilizzato per il monitoraggio e la rendicontazione.
 
 
 
+[[what-are-the-implications-if-the-network-link-to-the-cloud-provider-fails]]
 === Quali sono le implicazioni se il collegamento di rete al provider cloud si interrompe?
 
 In caso di guasto della rete, il livello di prestazioni locale rimane online e i dati attivi restano accessibili.  Tuttavia, i blocchi che sono già stati spostati nel livello cloud saranno inaccessibili e le applicazioni riceveranno un messaggio di errore quando proveranno ad accedere a tali dati.  Una volta ripristinata la connettività, tutti i dati saranno accessibili senza problemi.
 
 
 
+[[is-there-a-network-bandwidth-recommendation]]
 === Esiste una raccomandazione sulla larghezza di banda della rete?
 
 La latenza di lettura della tecnologia di tiering FabricPool sottostante dipende dalla connettività al livello cloud.  Sebbene il tiering funzioni su qualsiasi larghezza di banda, si consiglia di posizionare i LIF intercluster su porte da 10 Gbps per garantire prestazioni adeguate.  Non ci sono raccomandazioni o limitazioni di larghezza di banda per l'agente.
@@ -503,24 +573,28 @@ Inoltre, è possibile limitare la quantità di larghezza di banda di rete utiliz
 
 
 
+[[is-there-any-latency-when-a-user-attempts-to-access-tiered-data]]
 === C'è qualche latenza quando un utente tenta di accedere ai dati a livelli?
 
 Sì. I livelli cloud non possono garantire la stessa latenza del livello locale, poiché la latenza dipende dalla connettività.  Per stimare la latenza e la produttività di un archivio oggetti, Cloud Tiering fornisce un Cloud Performance Test (basato sul profiler dell'archivio oggetti ONTAP ) che può essere utilizzato dopo aver collegato l'archivio oggetti e prima di impostare il tiering.
 
 
 
+[[how-is-my-data-secured]]
 === Come vengono protetti i miei dati?
 
 La crittografia AES-256-GCM viene mantenuta sia sui livelli performance che cloud.  La crittografia TLS 1.2 viene utilizzata per crittografare i dati in transito durante lo spostamento tra i livelli e per crittografare la comunicazione tra l'agente e sia il cluster ONTAP che l'archivio oggetti.
 
 
 
+[[do-i-need-an-ethernet-port-installed-and-configured-on-my-aff]]
 === Ho bisogno di una porta Ethernet installata e configurata sul mio AFF?
 
 Sì. Un LIF intercluster deve essere configurato su una porta Ethernet, su ciascun nodo all'interno di una coppia HA che ospita volumi con dati che si intende trasferire nel cloud.  Per ulteriori informazioni, consultare la sezione Requisiti del provider cloud presso cui si intende suddividere i dati.
 
 
 
+[[what-permissions-are-required]]
 === Quali permessi sono richiesti?
 
 * link:task-tiering-onprem-aws.html#set-up-s3-permissions["Per Amazon, sono necessarie autorizzazioni per gestire il bucket S3"].

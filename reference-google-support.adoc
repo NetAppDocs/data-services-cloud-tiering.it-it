@@ -18,6 +18,7 @@ NetApp Cloud Tiering supporta diverse classi di archiviazione Google Cloud e la 
 
 
 
+[[supported-gcp-storage-classes]]
 == Classi di archiviazione GCP supportate
 
 Quando si configura il tiering dei dati su GCP dai sistemi ONTAP locali, Cloud Tiering utilizza automaticamente la classe di archiviazione _Standard_ per i dati inattivi.  Cloud Tiering può applicare una regola del ciclo di vita in modo che i dati passino dalla classe di archiviazione _Standard_ ad altre classi di archiviazione dopo un certo numero di giorni.  È possibile scegliere tra le seguenti classi di archiviazione:
@@ -35,12 +36,14 @@ https://cloud.google.com/storage/docs/storage-classes["Scopri di più sui corsi 
 
 
 
+[[supported-google-cloud-regions]]
 == Regioni Google Cloud supportate
 
 Cloud Tiering supporta le seguenti regioni.
 
 
 
+[[americas]]
 === Americhe
 
 * Iowa
@@ -54,6 +57,7 @@ Cloud Tiering supporta le seguenti regioni.
 
 
 
+[[asia-pacific]]
 === Asia Pacifico
 
 * Hong Kong
@@ -67,6 +71,7 @@ Cloud Tiering supporta le seguenti regioni.
 
 
 
+[[europe]]
 === Europa
 
 * Belgio

@@ -18,6 +18,8 @@ Ora che hai configurato la suddivisione in livelli dei dati dai tuoi cluster ONT
 
 
 
+[[review-tiering-info-for-a-cluster]]
+[[reviewing-tiering-info-for-a-cluster]]
 == Esaminare le informazioni di suddivisione in livelli per un cluster
 
 Controllare i dati nel livello cloud, sui dischi o la quantità di dati attivi e passivi sui dischi del cluster.  Oppure potresti voler vedere la quantità di dati attivi e passivi sui dischi del cluster.  Cloud Tiering fornisce queste informazioni per ogni cluster.
@@ -45,6 +47,8 @@ image:screenshot_tiering_aiq_fabricpool_info.png["Uno screenshot che mostra le i
 
 
 
+[[tier-data-from-additional-volumes]]
+[[tiering-data-from-additional-volumes]]
 == Dati di livello da volumi aggiuntivi
 
 È possibile impostare la suddivisione in livelli dei dati per volumi aggiuntivi in qualsiasi momento, ad esempio dopo aver creato un nuovo volume.
@@ -82,6 +86,8 @@ ONTAP inizia a suddividere i dati dei volumi selezionati nel cloud.
 
 
 
+[[change-a-volumes-tiering-policy]]
+[[changing-a-volumes-tiering-policy]]
 == Modificare la politica di suddivisione in livelli di un volume
 
 La modifica della politica di suddivisione in livelli per un volume modifica il modo in cui ONTAP suddivide i dati inattivi nell'archiviazione degli oggetti.  Il cambiamento inizia dal momento in cui si modifica la polizza.  Modifica solo il comportamento di suddivisione in livelli successivi per il volume, senza spostare retroattivamente i dati al livello cloud.
@@ -106,6 +112,8 @@ ONTAP modifica la politica di suddivisione in livelli e inizia a suddividere i d
 
 
 
+[[change-the-network-bandwidth-available-to-upload-inactive-data-to-object-storage]]
+[[changing-the-network-bandwidth-available-to-upload-inactive-data-to-object-storage]]
 == Modifica la larghezza di banda di rete disponibile per caricare i dati inattivi nell'archiviazione degli oggetti
 
 Quando si attiva Cloud Tiering per un cluster, per impostazione predefinita ONTAP può utilizzare una quantità illimitata di larghezza di banda per trasferire i dati inattivi dai volumi nel sistema all'archiviazione degli oggetti.  Se il traffico suddiviso in livelli influisce sui carichi di lavoro degli utenti, limitare la larghezza di banda di rete utilizzata durante il trasferimento.  È possibile scegliere un valore compreso tra 1 e 10.000 Mbps come velocità di trasferimento massima.
@@ -125,6 +133,7 @@ Questa impostazione non influisce sulla larghezza di banda assegnata ad altri cl
 
 
 
+[[download-a-tiering-report-for-your-volumes]]
 == Scarica un report di tiering per i tuoi volumi
 
 Scarica un report della pagina Tier Volumi per poter esaminare lo stato di suddivisione in livelli di tutti i volumi nei cluster che stai gestendo.  Basta selezionare ilimage:button_download.png["Scaricamento"] pulsante.  Cloud Tiering genera un file .CSV che puoi esaminare e inviare ad altri gruppi in base alle tue esigenze. Il file .CSV include fino a 10.000 righe di dati.
@@ -133,6 +142,8 @@ image:screenshot_tiering_report_download.png["Uno screenshot che mostra come gen
 
 
 
+[[migrate-data-from-the-cloud-tier-back-to-the-performance-tier]]
+[[migrating-data-from-the-cloud-tier-back-to-the-performance-tier]]
 == Migrare i dati dal livello cloud al livello delle prestazioni
 
 I dati a livelli a cui si accede dal cloud possono essere "riscaldati" e spostati nuovamente al livello delle prestazioni.  Tuttavia, se si desidera promuovere in modo proattivo i dati dal livello cloud al livello delle prestazioni, è possibile farlo nella finestra di dialogo _Criterio di suddivisione in livelli_.  Questa funzionalità è disponibile quando si utilizza ONTAP 9.8 e versioni successive.
@@ -170,6 +181,8 @@ La politica di suddivisione in livelli viene modificata e i dati suddivisi in li
 
 
 
+[[manage-tiering-settings-on-aggregates]]
+[[managing-tiering-settings-on-aggregates]]
 == Gestire le impostazioni di tiering sugli aggregati
 
 Ogni aggregato nei sistemi ONTAP locali dispone di due impostazioni che è possibile modificare: la soglia di riempimento dei livelli e l'abilitazione o meno della segnalazione dei dati inattivi.
@@ -207,6 +220,7 @@ image:screenshot_tiering_modify_aggregate.png["Uno screenshot che mostra un curs
 
 
 
+[[fix-operational-health]]
 == Correggere la salute operativa
 
 In caso di errori, Cloud Tiering visualizza lo stato di integrità operativa "Non riuscito" nella Cluster Dashboard.  Lo stato di integrità riflette lo stato del sistema ONTAP e della NetApp Console.
@@ -224,6 +238,8 @@ In caso di errori, Cloud Tiering visualizza lo stato di integrità operativa "No
 
 
 
+[[discover-additional-clusters-from-cloud-tiering]]
+[[discovering-additional-clusters-from-cloud-tiering]]
 == Scopri cluster aggiuntivi da Cloud Tiering
 
 È possibile aggiungere i cluster ONTAP locali non scoperti alla Console dalla pagina Tiering _Cluster_ in modo da poter abilitare il tiering per il cluster.
@@ -260,6 +276,7 @@ La Console rileva il cluster e lo aggiunge alla pagina Sistemi utilizzando il no
 
 
 
+[[search-for-a-cluster-across-all-console-agents]]
 == Cerca un cluster in tutti gli agenti della console
 
 Se si utilizzano più agenti per gestire tutto lo storage nel proprio ambiente, alcuni cluster su cui si desidera implementare la suddivisione in livelli potrebbero trovarsi in un altro agente.  Se non sei sicuro di quale agente gestisce un determinato cluster, puoi effettuare una ricerca tra tutti gli agenti utilizzando Cloud Tiering.

@@ -18,6 +18,7 @@ Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​�
 
 
 
+[[quick-start]]
 == Avvio rapido
 
 Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle sezioni rimanenti per i dettagli completi.
@@ -47,6 +48,7 @@ Al termine del periodo di prova gratuito, puoi pagare Cloud Tiering tramite un a
 
 
 
+[[requirements]]
 == Requisiti
 
 Verifica il supporto per il tuo cluster ONTAP , configura la rete e prepara l'archiviazione degli oggetti.
@@ -60,6 +62,8 @@ NOTE: La comunicazione tra l'agente della console e l'archiviazione BLOB è rise
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === Prepara i tuoi cluster ONTAP
 
 I cluster ONTAP devono soddisfare i seguenti requisiti quando si suddividono i dati in livelli nell'archiviazione BLOB di Azure.
@@ -102,6 +106,7 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup , a partire da ONTAP 9.5.  L'ins
 
 
 
+[[discover-an-ontap-cluster]]
 === Scopri un cluster ONTAP
 
 Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere un sistema ONTAP locale alla NetApp Console .
@@ -110,6 +115,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[create-or-switch-agents]]
 === Crea o cambia agenti
 
 È necessario un agente per distribuire i dati sul cloud.  Quando si suddividono i dati in livelli nell'archiviazione BLOB di Azure, è possibile utilizzare un agente presente in una rete virtuale di Azure o in sede.  Sarà necessario creare un nuovo agente e assicurarsi che l'agente attualmente selezionato risieda in Azure o in locale.
@@ -121,6 +127,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[verify-that-you-have-the-necessary-agent-permissions]]
 === Verifica di disporre delle autorizzazioni necessarie per l'agente
 
 Se hai creato l'agente Console utilizzando la versione 3.9.25 o successiva, sei a posto. Il ruolo personalizzato che fornisce le autorizzazioni necessarie a un agente per gestire risorse e processi all'interno della rete Azure verrà configurato per impostazione predefinita. Vedi il https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html["autorizzazioni di ruolo personalizzate richieste"^] e il https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html#tiering["autorizzazioni specifiche richieste per Cloud Tiering"^] .
@@ -129,6 +136,7 @@ Se hai creato l'agente utilizzando una versione precedente, dovrai modificare l'
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === Preparare la rete per l'agente della console
 
 Assicurarsi che l'agente della console disponga delle connessioni di rete richieste. L'agente può essere installato in locale o in Azure.
@@ -148,6 +156,7 @@ Si consiglia un endpoint del servizio VNet per l'archiviazione di Azure se si di
 
 
 
+[[prepare-azure-blob-storage]]
 === Preparare l'archiviazione BLOB di Azure
 
 Quando si imposta la suddivisione in livelli, è necessario identificare il gruppo di risorse che si desidera utilizzare, nonché l'account di archiviazione e il contenitore di Azure che appartengono al gruppo di risorse.  Un account di archiviazione consente a Cloud Tiering di autenticare e accedere al contenitore BLOB utilizzato per il tiering dei dati.
@@ -161,6 +170,7 @@ NOTE: Se si prevede di configurare Cloud Tiering per utilizzare un livello di ac
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-azure-blob-storage]]
 == Suddividi i dati inattivi dal tuo primo cluster all'archiviazione BLOB di Azure
 
 Dopo aver preparato l'ambiente Azure, inizia a suddividere in livelli i dati inattivi dal primo cluster.

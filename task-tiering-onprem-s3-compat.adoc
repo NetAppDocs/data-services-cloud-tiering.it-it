@@ -27,6 +27,7 @@ NetApp non fornisce supporto né è responsabile per eventuali problemi derivant
 ====
 
 
+[[quick-start]]
 == Avvio rapido
 
 Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle sezioni rimanenti per i dettagli completi.
@@ -57,6 +58,7 @@ Paga Cloud Tiering tramite un abbonamento pay-as-you-go dal tuo provider cloud, 
 
 
 
+[[requirements]]
 == Requisiti
 
 Verifica il supporto per il tuo cluster ONTAP , configura la rete e prepara l'archiviazione degli oggetti.
@@ -70,6 +72,8 @@ NOTE: La comunicazione tra l'agente e il server di archiviazione oggetti compati
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === Prepara i tuoi cluster ONTAP
 
 I cluster ONTAP di origine devono soddisfare i seguenti requisiti quando si suddividono i dati in livelli per l'archiviazione di oggetti compatibile con S3.
@@ -102,6 +106,7 @@ TIP: Cloud Tiering supporta sia i volumi FlexVol che FlexGroup .
 
 
 
+[[discover-an-ontap-cluster]]
 === Scopri un cluster ONTAP
 
 Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere il sistema ONTAP locale alla Console.
@@ -110,6 +115,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[prepare-s3-compatible-object-storage]]
 === Preparare un archivio di oggetti compatibile con S3
 
 L'archiviazione di oggetti compatibile con S3 deve soddisfare i seguenti requisiti.
@@ -134,6 +140,7 @@ Queste chiavi di accesso devono essere associate a un utente che dispone delle s
 
 
 
+[[create-or-switch-agents]]
 === Crea o cambia agenti
 
 Per suddividere i dati nel cloud è necessario un agente Console.  Quando si suddividono i dati in livelli per l'archiviazione di oggetti compatibile con S3, è necessario che un agente sia disponibile presso la sede dell'utente.  Sarà necessario installare un nuovo agente oppure assicurarsi che l'agente attualmente selezionato risieda in locale.
@@ -145,6 +152,7 @@ Per suddividere i dati nel cloud è necessario un agente Console.  Quando si sud
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === Preparare la rete per l'agente della console
 
 Assicurarsi che l'agente disponga delle connessioni di rete richieste.
@@ -161,6 +169,7 @@ Assicurarsi che l'agente disponga delle connessioni di rete richieste.
 
 
 
+[[tiering-inactive-data-from-your-first-cluster-to-s3-compatible-object-storage]]
 == Suddivisione in livelli dei dati inattivi dal primo cluster all'archiviazione di oggetti compatibile con S3
 
 Dopo aver preparato l'ambiente, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.

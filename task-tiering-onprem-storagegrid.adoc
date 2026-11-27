@@ -18,6 +18,7 @@ Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​�
 
 
 
+[[quick-start]]
 == Avvio rapido
 
 Inizia subito seguendo questi passaggi oppure scorri verso il basso fino alle sezioni rimanenti per i dettagli completi.
@@ -39,6 +40,7 @@ Nella NetApp Console, seleziona un sistema locale, seleziona *Abilita* per Cloud
 
 
 
+[[requirements]]
 == Requisiti
 
 Verifica il supporto per il tuo cluster ONTAP , configura la rete e prepara l'archiviazione degli oggetti.
@@ -52,6 +54,8 @@ NOTE: La comunicazione tra l'agente e StorageGRID è riservata esclusivamente al
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === Prepara i tuoi cluster ONTAP
 
 I cluster ONTAP devono soddisfare i seguenti requisiti quando si suddividono i dati in livelli su StorageGRID.
@@ -92,6 +96,7 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup , a partire da ONTAP 9.5.  L'ins
 
 
 
+[[discover-an-ontap-cluster]]
 === Scopri un cluster ONTAP
 
 Prima di poter iniziare a suddividere in livelli i dati inattivi, è necessario aggiungere un sistema ONTAP locale alla NetApp Console .
@@ -100,6 +105,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[prepare-storagegrid]]
 === Prepara StorageGRID
 
 StorageGRID deve soddisfare i seguenti requisiti.
@@ -128,6 +134,7 @@ Versionamento degli oggetti:: Non è possibile abilitare il controllo delle vers
 
 
 
+[[create-or-switch-console-agents]]
 === Crea o cambia agenti della console
 
 L'agente Console è necessario per suddividere i dati nel cloud.  Quando si suddividono i dati in livelli su StorageGRID, è necessario che un agente sia disponibile presso la sede dell'utente.
@@ -141,6 +148,7 @@ Per creare un agente è necessario disporre del ruolo di amministratore dell'org
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === Preparare la rete per l'agente della console
 
 Assicurarsi che l'agente disponga delle connessioni di rete richieste.
@@ -157,6 +165,7 @@ Assicurarsi che l'agente disponga delle connessioni di rete richieste.
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-storagegrid]]
 == Suddividi i dati inattivi dal tuo primo cluster a StorageGRID
 
 Dopo aver preparato l'ambiente, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.

@@ -18,6 +18,7 @@ Libera spazio sui tuoi cluster ONTAP locali suddividendo i dati inattivi in ​�
 
 
 
+[[quick-start]]
 == Avvio rapido
 
 Inizia subito seguendo questi passaggi.  I dettagli per ogni passaggio sono forniti nelle sezioni seguenti di questo argomento.
@@ -65,6 +66,7 @@ Al termine del periodo di prova gratuito, puoi pagare Cloud Tiering tramite un a
 
 
 
+[[network-diagrams-for-connection-options]]
 == Diagrammi di rete per le opzioni di connessione
 
 Sono disponibili due metodi di connessione che è possibile utilizzare quando si configura la suddivisione in livelli dai sistemi ONTAP locali ad AWS S3.
@@ -86,12 +88,14 @@ NOTE: La comunicazione tra un agente e S3 è riservata esclusivamente alla confi
 
 
 
+[[prepare-your-console-agent]]
 == Prepara il tuo agente Console
 
 L'agente abilita le funzionalità di suddivisione in livelli dalla NetApp Console.  È necessario un agente per suddividere in livelli i dati ONTAP inattivi.
 
 
 
+[[create-or-switch-agents]]
 === Crea o cambia agenti
 
 Se hai già un agente distribuito nella tua AWS VPC o in sede, sei a posto.  In caso contrario, sarà necessario creare un agente in una di queste posizioni per suddividere i dati ONTAP nello storage AWS S3.  Non è possibile utilizzare un agente distribuito presso un altro provider cloud.
@@ -103,6 +107,7 @@ Se hai già un agente distribuito nella tua AWS VPC o in sede, sei a posto.  In 
 
 
 
+[[agent-networking-requirements]]
 === Requisiti di rete degli agenti
 
 * Assicurarsi che la rete in cui è installato l'agente consenta le seguenti connessioni:
@@ -117,12 +122,15 @@ Se hai già un agente distribuito nella tua AWS VPC o in sede, sei a posto.  In 
 
 
 
+[[prepare-your-ontap-cluster]]
+[[preparing-your-ontap-clusters]]
 == Prepara il tuo cluster ONTAP
 
 I cluster ONTAP devono soddisfare i seguenti requisiti quando si suddividono i dati in livelli su Amazon S3.
 
 
 
+[[ontap-requirements]]
 === Requisiti ONTAP
 
 Piattaforme ONTAP supportate::
@@ -149,6 +157,7 @@ NOTE: Cloud Tiering supporta i volumi FlexGroup a partire da ONTAP 9.5.  L'insta
 
 
 
+[[cluster-networking-requirements]]
 === Requisiti di rete del cluster
 
 * Il cluster richiede una connessione HTTPS in ingresso dall'agente della console al LIF di gestione del cluster.
@@ -175,6 +184,7 @@ Tutti i LIF intercluster all'interno dell'IPspace devono avere accesso all'archi
 
 
 
+[[discover-your-ontap-cluster-in-netapp-console]]
 === Scopri il tuo cluster ONTAP nella NetApp Console
 
 È necessario individuare il cluster ONTAP locale nella NetApp Console prima di poter iniziare a suddividere i dati inattivi nell'archiviazione di oggetti. Per aggiungere il cluster, è necessario conoscere l'indirizzo IP di gestione del cluster e la password dell'account utente amministratore.
@@ -183,6 +193,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["S
 
 
 
+[[prepare-your-aws-environment]]
 == Prepara il tuo ambiente AWS
 
 Quando si imposta la suddivisione in livelli dei dati per un nuovo cluster, viene chiesto se si desidera che il servizio crei un bucket S3 o se si desidera selezionare un bucket S3 esistente nell'account AWS in cui è configurato l'agente.  L'account AWS deve disporre di autorizzazioni e di una chiave di accesso che è possibile immettere in Cloud Tiering.  Il cluster ONTAP utilizza la chiave di accesso per suddividere i dati in livelli da e verso S3.
@@ -194,6 +205,7 @@ NOTE: Se intendi configurare Cloud Tiering per utilizzare una classe di archivia
 
 
 
+[[set-up-s3-permissions]]
 === Imposta le autorizzazioni S3
 
 Sarà necessario configurare due set di autorizzazioni:
@@ -248,6 +260,7 @@ https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
 
 
 
+[[configure-your-system-for-a-private-connection-using-a-vpc-endpoint-interface]]
 === Configura il tuo sistema per una connessione privata utilizzando un'interfaccia endpoint VPC
 
 Se si prevede di utilizzare una connessione Internet pubblica standard, tutte le autorizzazioni vengono impostate dall'agente e non è necessario fare altro. Questo tipo di connessione è mostrato in<<Diagrammi di rete per le opzioni di connessione,primo diagramma sopra>> .
@@ -300,6 +313,7 @@ Please enter Certificate: Press <Enter> when done
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-amazon-s3]]
 == Suddividi i dati inattivi dal tuo primo cluster ad Amazon S3
 
 Dopo aver preparato l'ambiente AWS, inizia a suddividere in livelli i dati inattivi dal tuo primo cluster.
